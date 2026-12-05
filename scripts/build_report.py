@@ -293,13 +293,19 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
         h('5  |  Concurrent-load & edge-case experiments (continued)')
         body('Four closed-loop HTTP experiments use independent persistent clients against a single local server, with 12 warm-ups per configuration and 200 measured requests. Throughput uses total wall time including client setup; latency includes request/response but not client construction.')
         story.append(tbl(st,['Clients','Success / total','p50 ms','p95 ms','p99 ms','Success/s'],[[c['clients'],f"{c['success']}/{c['requests']}",f"{c['p50_ms']:.2f}",f"{c['p95_ms']:.2f}",f"{c['p99_ms']:.2f}",f"{c['successful_rps']:.2f}"] for c in configs],[65,105,80,80,80,80]))
-        body(f"Throughput drops from {configs[0]['successful_rps']:.2f}/s at one client to {configs[1]['successful_rps']:.2f}/s at five; p95 rises to {configs[-1]['p95_ms']:.2f} ms at 20. A plausible cause is contention in one Uvicorn worker's synchronous endpoint thread pool (GIL, pandas/sklearn preprocessing, CPU scheduling); client setup also contributes. This is a hypothesis, not a measured CPU profile. Investigate multiple workers and bounded queues.")
+        body(f"Throughput drops from {configs[0]['successful_rps']:.2f}/s at one client to {configs[1]['successful_rps']:.2f}/s at five; p95 rises to {configs[-1]['p95_ms']:.2f} ms at 20. A plausible cause is contention in one Uvicorn worker's synchronous endpoint thread pool (GIL, pandas/sklearn preprocessing, CPU scheduling); client setup also contributes. The worker comparison below quantifies resource usage but does not isolate the cause.")
+        profile_path=Path('reports/metrics/worker_profile.json')
+        if profile_path.exists():
+            prof=json.loads(profile_path.read_text())['runs']
+            sub('Worker scaling and resource measurements (20 clients)')
+            story.append(tbl(st,['Workers','Success','p95 ms','Req/s','CPU %*','RSS MiB*'],[[x['workers'],f"{x['success']}/{x['requests']}",f"{x['p95_ms']:.1f}",f"{x['successful_rps']:.1f}",f"{x['mean_cpu_percent_one_core']:.1f}",f"{x['peak_rss_mib']:.1f}"] for x in prof],[65,85,85,85,85,85]))
+            small('Each run: 12 warm-ups, 200 measured requests. *Mean process-tree CPU (one core=100%) and peak summed RSS (shared pages may be counted twice), sampled every 0.1 s including warm-up/client setup. Two workers improved throughput at a higher memory cost; a single run does not prove GIL causality.')
         sub('Live HTTP robustness experiment')
         story.append(tbl(st,['Payload scenario','Expected HTTP','Matching / total','Mean score'],[[z['scenario'].replace('_',' '),z['expected_status'],f"{z['matching_status']}/{z['requests']}",f"{z['mean_score']:.3f}" if z['mean_score'] is not None else 'Not scored'] for z in stress],[195,95,110,90]))
         body('Missing optional charges and unseen plan codes are accepted, while missing tenure and out-of-contract numeric values fail validation. Upper-bound inputs are contract-valid but out of training distribution: a response is not evidence of prediction reliability. Repeated identical inputs test deterministic behavior, not population robustness.')
         sub('Operational controls and rollback')
-        body('Correlate requests with X-Request-ID and JSON status/latency logs; aggregate without customer payloads. Keep versioned, checksum-verified previous artifacts; if a release causes sustained errors or latency breaches, stop promotion, restore the previous verified artifact bundle, restart, check /health and score a known smoke payload. GitHub Actions passed for enhanced commit b473b46 (<link href="https://github.com/abhi-110065/customer-churn-ml-system/actions/runs/47511523426" color="#126a78">run 47511523426</link>). The new revision CI result is separate; local results are recorded here.')
-        cap('Evidence: load_benchmark.json, load_benchmark_raw.csv and pytest_results.xml. No production cluster, workload mix, resource profiling or externally validated SLO is claimed.')
+        body('Correlate requests with X-Request-ID and JSON status/latency logs; aggregate without customer payloads. Keep versioned, checksum-verified previous artifacts; if a release causes sustained errors or latency breaches, stop promotion, restore the previous verified artifact bundle, restart, check /health and score a known smoke payload. GitHub Actions passed for reviewed implementation 67028e2 (<link href="https://github.com/abhi-110065/customer-churn-ml-system/actions/runs/47514794586" color="#126a78">run 47514794586</link>), including both diagnostic scripts. This run verifies that commit; the later profiling addition was tested locally.')
+        cap('Evidence: load_benchmark.json, load_benchmark_raw.csv and pytest_results.xml. Worker resource samples: worker_profile.json. No production cluster, realistic workload mix or externally validated SLO is claimed.')
         story.append(PageBreak())
 
     # 7 / MONITOR
@@ -343,17 +349,17 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
          '4. Start <b>python -m uvicorn serving.app:app --host 127.0.0.1 --port 8000</b>. '
          '5. Run <b>python -m serving.benchmark --requests 120 --warmup 12</b>. '
          '6. Run <b>python -m scripts.extended_evaluation</b>, <b>python -m scripts.reviewer_diagnostics</b> and <b>python -m serving.load_benchmark</b> (API running). '
-         'Windows PowerShell and Unix command variants are included in README.md.')
+         '7. Run <b>python -m scripts.profile_workers</b> for the isolated worker comparison. Windows PowerShell and Unix command variants are included in README.md.')
     sub('Rubric readiness audit')
-    story.append(tbl(st,['4-mark criterion','Verifiable evidence','Remaining deployment limitation'],[
-      ['1. Problem & Data','data_audit.json; split_manifest.json; test_data.py','Run canonical IBM dataset' if is_synthetic else 'Prospective time-based validation'],
-      ['2. Model & Metrics','evaluation.json; PR and confusion plots; test_model.py','Real test-set metrics, error analysis' if is_synthetic else 'Prospective calibration and cost validation'],
+    story.append(tbl(st,['4-mark criterion','Verifiable evidence','Remaining limitation'],[
+      ['1. Problem & Data','data_audit.json; split_manifest.json; numeric_eda.png; test_data.py','Run canonical IBM dataset' if is_synthetic else 'Prospective time-based validation'],
+      ['2. Model & Metrics','evaluation.json; reviewer_diagnostics.json; PR and confusion plots','Real test-set metrics, error analysis' if is_synthetic else 'Prospective calibration and cost validation'],
       ['3. Serving & Design','serving/; diagrams; test_api.py','Review operating assumptions'],
-      ['4. Operations & Drift','benchmark_raw.csv; monitoring JSON; tests','Benchmark real model; live SLO calibration' if is_synthetic else 'Live SLO and workload validation'],
-      ['5. Presentation','README.md; report source/PDF; requirements.txt','Prospective operational validation']],widths=[115,204,171]))
+      ['4. Operations & Drift','benchmark_raw.csv; worker_profile.json; monitoring JSON; tests','Benchmark real model; live SLO calibration' if is_synthetic else 'Live SLO and workload validation'],
+      ['5. Presentation','README.md; report source/PDF; requirements.txt; CI run 47514794586','New profiling revision CI not yet verified']],widths=[115,204,171]))
     sub('Conclusions')
     body('The engineering pipeline, artifact handling, FastAPI service, validation tests, latency harness and '
-         'drift prototype have been demonstrated locally. ' + ('The current evidence is limited to deliberately synthetic training data. Retrain and rebenchmark on verified IBM data. ' if is_synthetic else 'The model and HTTP benchmark use the verified IBM sample dataset. Cross-sectional results do not establish prospective performance. '))
+         'drift prototype have been demonstrated locally. ' + ('The current evidence is limited to deliberately synthetic training data. Retrain and rebenchmark on verified IBM data. ' if is_synthetic else 'The model and HTTP benchmark use the verified IBM sample dataset. Cross-sectional results do not establish prospective performance. At the next prospective-data checkpoint, compare calibrated LR in shadow mode and promote it only if fresh labeled cost, calibration and reliability gates are met. '))
     small('Data attribution: IBM telco-customer-churn-on-icp4d; license indication on official repo: Apache-2.0. '
           'Implementation libraries: NumPy, Pandas, SciPy, Scikit-learn, FastAPI, Pydantic, Joblib, HTTPX, Pytest, Matplotlib, ReportLab.')
     return story
@@ -415,9 +421,9 @@ Run `python -m src.train`, `python -m pytest -q`, `python -m uvicorn serving.app
         extra+='Recall@Precision, Brier score, reliability, permutation importance, train-only category EDA, bootstrap AP and cost sensitivity: `../metrics/extended_evaluation.json`. Figures: `../figures/eda_calibration.png`, `../figures/importance_cost.png`. These diagnostics do not alter the frozen model or threshold.\n\n'
         txt=txt.replace('## Section 4.',extra+'## Section 4.')
         extra='\n### Additional measured operational evidence\n\n'
-        extra+='Four local load configurations and six payload stress scenarios: `../metrics/load_benchmark.json` and `../metrics/load_benchmark_raw.csv`. Request ID and JSON logs are implemented without payload content. GitHub Actions passed for commit b473b46 (run 47511523426); current revision CI is separate.\n\n'
+        extra+='Four local load configurations and six payload stress scenarios: `../metrics/load_benchmark.json` and `../metrics/load_benchmark_raw.csv`. Request ID and JSON logs are implemented without payload content. GitHub Actions passed for reviewed implementation 67028e2 (run 47514794586). Later profiling changes require a separate run.\n\n'
         txt=txt.replace('## Section 6.',extra+'## Section 6.')
-    txt+='\n## Reviewer follow-up\n\nTrain-only CV grid search, sigmoid calibration, and validation threshold reoptimization: `../metrics/reviewer_diagnostics.json`. Both calibrated challengers tie at 475 vs frozen 472; retain tested forest and prefer LR for a prospective challenger. No test scoring or promotion. Training numeric class densities: `../figures/numeric_eda.png`. Retraining investigation: complete 30-day labelled cohort (n>=100, both classes) AP drop >0.05 below 0.6575, or two consecutive weekly PSI >=0.25 windows (n>=100); fresh holdout required. One-worker thread-pool contention is a hypothesis for load degradation, not profiled causality.\n'
+    txt+='\n## Reviewer follow-up\n\nTrain-only CV grid search, sigmoid calibration, and validation threshold reoptimization: `../metrics/reviewer_diagnostics.json`. Both calibrated challengers tie at 475 vs frozen 472; retain tested forest and prefer LR for a prospective challenger. No test scoring or promotion. Training numeric class densities: `../figures/numeric_eda.png`. Retraining investigation: complete 30-day labelled cohort (n>=100, both classes) AP drop >0.05 below 0.6575, or two consecutive weekly PSI >=0.25 windows (n>=100); fresh holdout required. Paired one/two-worker resource measurements: `../metrics/worker_profile.json`; contention remains a causal hypothesis. At the next prospective-data checkpoint, compare calibrated LR in shadow mode and promote only after fresh labeled cost, calibration and reliability gates are met.\n'
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(txt,encoding='utf-8')
 

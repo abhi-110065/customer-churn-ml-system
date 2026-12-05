@@ -2,11 +2,26 @@
 
 **BITS Pilani WILP - MSc Machine Learning Model Engineering, Graded Assignment 1.**  This project aims to demonstrate the complete ML lifecycle, not to maximize raw classification accuracy. The current distributed results use the checksum-verified **IBM Telco Customer Churn sample dataset**. A separate synthetic fixture is retained only for regression tests and monitoring experiments.
 
+[![Verified implementation CI](https://img.shields.io/badge/CI-67028e2%20passed-brightgreen)](https://github.com/abhi-110065/customer-churn-ml-system/actions/runs/47514794586)
+
+## Quick start
+
+From the repository root with Python 3.13 and a virtual environment activated:
+
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn serving.app:app --host 127.0.0.1 --port 8000
+```
+
+The included checksum-verified model serves immediately; training is not required. See §5 for environment setup, §6 for example requests and §7 for experiments.
+
 ## 1. Business question and scope
 
 Predict the likelihood of `Churn == Yes` for a customer using recorded contract, service, and billing attributes. The API returns an explicitly uncalibrated risk score and a cost-tuned binary decision (or a flagged fallback with no decision). A 1 false-positive : 5 false-negative cost ratio is a **hypothetical classroom scenario** and must not be interpreted as money or a real telco's retention costs.
 
 The IBM file is cross-sectional, with no trustworthy observation/prediction dates: this project evaluates association with *observed churn*, **not validated next-month forecasting**. Full real deployment would require time-stamped prospective labels, a causally defensible feature availability window, consent/privacy controls, fairness review, and a time-based holdout.
+
+IBM was chosen for its small, publicly accessible, checksum-pinned tabular sample; a dated event-history dataset such as KKBox would support a better temporal design but require a different data pipeline. Temporal validation is an explicit deployment requirement.
 
 ## 2. Authoritative data acquisition and attribution
 
@@ -34,7 +49,7 @@ The IBM file is cross-sectional, with no trustworthy observation/prediction date
 ## 4. Project layout
 
 ```
-mini-production-ml-system/
+customer-churn-ml-system/
   README.md, requirements.txt, .gitignore
   data/raw/                 # fetched IBM CSV, gitignored; synthetic demo locally only
   src/data_pipeline.py      # verified download, audit, stratified split
@@ -44,8 +59,14 @@ mini-production-ml-system/
   serving/schemas.py        # Pydantic input/output contracts
   serving/app.py            # GET /health, POST /predict
   serving/benchmark.py      # live sequential HTTP timings, CSV + JSON
+  serving/load_benchmark.py # concurrent HTTP and robustness tests
   tests/                    # automated tests incl. startup failure and API behavior
-  scripts/                  # synthetic fixture, diagrams, report builder
+  scripts/extended_evaluation.py  # validation diagnostics and EDA
+  scripts/reviewer_diagnostics.py  # training CV and calibration challengers
+  scripts/profile_workers.py      # one/two worker resource profiling
+  scripts/                  # fixture, diagrams, report builder and audit
+  docs/                     # feature rationale
+  .github/workflows/        # CI checks
   artifacts/                # Joblib + model and schema JSON
   reports/metrics/          # actual outputs of local runs
   reports/figures/          # model, architecture, monitoring figures
@@ -129,7 +150,28 @@ python -m pytest -q --junitxml=reports/metrics/pytest_results.xml
 python -m scripts.check_project
 ```
 
-**Important after real IBM retraining:** restart the API process and **rerun the benchmark**, so the recorded `model_versions_seen` matches `artifacts/metadata.json` before generating a final PDF.
+After retraining in a separate working copy, restart the service and rerun all benchmarks against the regenerated model. Do not mix artifact versions.
+
+The original frozen IBM model and test metrics are unchanged. Run `python -m scripts.extended_evaluation` with the canonical CSV and frozen artifact to reproduce training-only category EDA and validation-only Recall@Precision, Brier score/reliability, AP bootstrap interval, permutation importance and hypothetical cost sensitivity. These diagnostics do not alter the model or threshold. Model checksum and split ID digests are checked before analysis.
+
+While the API is running, execute `python -m serving.load_benchmark --url http://127.0.0.1:8000/predict`. Four closed-loop client configurations (1/5/10/20, 200 measured requests each, 12 warm-ups each) plus 120 repeated robustness requests are recorded in `reports/metrics/load_benchmark.json` and `load_benchmark_raw.csv`. Identical request payloads do not establish realistic capacity; throughput includes client setup. Request middleware emits JSON route, method, status, request ID and latency without payloads. This is local logging, not deployed observability. The reviewed implementation commit `67028e2` passed [GitHub Actions run 47514794586](https://github.com/abhi-110065/customer-churn-ml-system/actions/runs/47514794586), including both diagnostic scripts. This is evidence for that exact commit; later changes require their own run.
+
+### Model selection and calibration
+
+The original LR and RF both achieved validation cost 472; the forest won on AP (0.62860 vs 0.62411), a small and not necessarily meaningful advantage. The original tested forest remains frozen. A post-freeze 3-fold stratified grid search on training only compared LR C={0.1,1,10} and RF depth={6,12}, min leaf={4,12}, scored by AP. Selected CV means (SD): LR 0.65870 (0.02072), RF 0.66242 (0.02017). Sigmoid calibration fitted via training-only CV improved validation Brier scores to 0.14095 (LR) and 0.13821 (RF); thresholds reselected on validation were 0.15 and 0.17 respectively, both costing 475. Prefer LR as the simpler challenger under this tie; neither challenger is promoted or evaluated on the already-used test set. Details: `reports/metrics/reviewer_diagnostics.json`. The numeric training EDA is in `reports/figures/numeric_eda.png`. At the next prospective-data checkpoint, compare calibrated LR in shadow mode against the frozen forest and promote LR only if fresh labeled evaluation meets the predefined cost, calibration and reliability gates.
+
+Throughput decreases at higher concurrency despite zero HTTP failures. A plausible explanation is that synchronous FastAPI scoring runs in a thread pool on one Uvicorn worker, competing for Python execution, pandas/scikit-learn preprocessing, CPU and scheduling; client setup also contributes. The paired worker experiment in this section measures resource usage but does not isolate the causal mechanism.
+
+### Worker resource profiling
+
+Run `python -m scripts.profile_workers` with the included model and pinned dependencies. This starts isolated one- and two-worker servers sequentially, each with 20 clients, 12 warm-ups and 200 measured requests. The process-tree CPU and summed RSS are sampled every 0.1 s across warm-up and load, including client setup. CPU is percent of one logical core; RSS can double-count shared pages.
+
+| Workers | Success | p95 (ms) | Requests/s | Mean CPU (% one core) | Peak summed RSS (MiB) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 200/200 | 423.84 | 80.59 | 106.0 | 193.2 |
+| 2 | 200/200 | 235.15 | 124.88 | 181.0 | 638.2 |
+
+Raw samples and request timings: `reports/metrics/worker_profile.json`. A single local run supports a throughput/memory trade-off, not a causal GIL diagnosis or a production capacity claim.
 
 ## 8. Drift prototype and incident playbook
 
@@ -144,6 +186,8 @@ python -m src.monitoring --reference artifacts/drift_reference.json --csv data/f
 Reference bins and category proportions were fitted on **training data only**. Monitor PSI (frozen quantile binning with epsilon smoothing), two-sample KS, category Total Variation Distance, new-category rate, missingness, schema rejects; use stable nonempty windows (suggest >=100). Example investigation alerts are PSI >= 0.20, KS >= 0.20, TVD >= 0.20, unseen >=5%, missingness +5 percentage points. They are **illustrative**, not empirically calibrated for real operations. Even a flagged distribution shift does not prove concept drift.
 
 For actual operations: input/schema checks and error rates daily (API/ops owner); distribution metrics weekly (data owner); and *label-dependent* PR-AUC, recall, precision, calibration, retention outcomes after delayed outcomes arrive (ML/model owner). An alert starts source investigation and root-cause analysis; retrain only after label-quality checks and holdout comparisons. On artifact loss/failure, report 503 by default; optionally emit the explicitly flagged training-prior fallback with no action. Queue for review and alert operations. Open a retraining investigation if labeled AP on a complete 30-day cohort (at least 100 records and both classes) falls more than 0.05 below the frozen test reference 0.6575 or PSI is >=0.25 for two consecutive weekly windows (n>=100 each). Escalate sustained p95/p99 increases or 5xx bursts; label-free PSI cannot by itself validate model quality.
+
+**Rollback:** retain a versioned, trusted prior artifact directory; suspend promotion on sustained errors or latency degradation, restore the previous pipeline/metadata/schema/reference bundle atomically, restart, verify `/health` and compare a known smoke payload. Do not load untrusted serialized files. Revalidate score-time feature availability and calibration before production use.
 
 ## 9. Reproducing the evidence
 
@@ -169,20 +213,3 @@ See `reports/report_source/rubric_checklist.md` for evidence references. The sub
 
 **Third-party credit:** IBM example data repository; NumPy, Pandas, Scikit-learn, SciPy, FastAPI, Pydantic, Joblib, HTTPX, Pytest, Matplotlib and ReportLab. See the applicable projects' licenses for their full terms.
 
-## 11. Enhanced validation and operational evidence
-
-The original frozen IBM model and test metrics are unchanged. Run `python -m scripts.extended_evaluation` after training to reproduce training-only category EDA and validation-only Recall@Precision, Brier score/reliability, AP bootstrap interval, permutation importance and hypothetical cost sensitivity. These diagnostics do not alter the model or threshold. Model checksum and split ID digests are checked before analysis.
-
-While the API is running, execute `python -m serving.load_benchmark --url http://127.0.0.1:8000/predict`. Four closed-loop client configurations (1/5/10/20, 200 measured requests each, 12 warm-ups each) plus 120 repeated robustness requests are recorded in `reports/metrics/load_benchmark.json` and `load_benchmark_raw.csv`. Identical request payloads do not establish realistic capacity; throughput includes client setup. Request middleware emits JSON route, method, status, request ID and latency without payloads. This is local logging, not deployed observability. Use `python -m pytest -q --junitxml=reports/metrics/pytest_results.xml` to recreate test evidence. The earlier enhanced commit `b473b46` passed [GitHub Actions run 47511523426](https://github.com/abhi-110065/customer-churn-ml-system/actions/runs/47511523426). The current revision adds further tests and a train-only challenger study; its CI result is separate.
-
-**Rollback:** retain a versioned, trusted prior artifact directory; suspend promotion on sustained errors or latency degradation, restore the previous pipeline/metadata/schema/reference bundle atomically, restart, verify `/health` and compare a known smoke payload. Do not load untrusted serialized files. Revalidate score-time feature availability and calibration before production use.
-
-When regenerating recorded results, run the sequential and concurrent benchmarks against the newly generated artifact and regenerate `python -m scripts.extended_evaluation`; do not mix artifact versions. `python -m scripts.build_report` regenerates the public technical report. The public repository intentionally excludes the personal final PDF and student ID.
-
-### Model selection, calibration and load interpretation
-
-The original LR and RF both achieved validation cost 472; the forest won on AP (0.62860 vs 0.62411), a small and not necessarily meaningful advantage. The original tested forest remains frozen. A post-freeze 3-fold stratified grid search on training only compared LR C={0.1,1,10} and RF depth={6,12}, min leaf={4,12}, scored by AP. Selected CV means (SD): LR 0.65870 (0.02072), RF 0.66242 (0.02017). Sigmoid calibration fitted via training-only CV improved validation Brier scores to 0.14095 (LR) and 0.13821 (RF); thresholds reselected on validation were 0.15 and 0.17 respectively, both costing 475. Prefer LR as the simpler challenger under this tie; neither challenger is promoted or evaluated on the already-used test set. Details: `reports/metrics/reviewer_diagnostics.json`. The numeric training EDA is in `reports/figures/numeric_eda.png`.
-
-IBM was chosen for its small, publicly accessible, checksum-pinned tabular sample; a dated event-history dataset such as KKBox would support a better temporal design but require a different data pipeline. Temporal validation is an explicit deployment requirement.
-
-Throughput decreases at higher concurrency despite zero HTTP failures. A plausible explanation is that synchronous FastAPI scoring runs in a thread pool on one Uvicorn worker, competing for Python execution, pandas/scikit-learn preprocessing, CPU and scheduling; client setup also contributes. No CPU profile or multi-worker scaling result is claimed.

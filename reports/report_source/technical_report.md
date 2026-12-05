@@ -47,7 +47,7 @@ Frozen training-bin PSI (epsilon smoothing) and two-sample KS monitor numeric da
 
 ### Additional measured operational evidence
 
-Four local load configurations and six payload stress scenarios: `../metrics/load_benchmark.json` and `../metrics/load_benchmark_raw.csv`. Request ID and JSON logs are implemented without payload content. GitHub Actions passed for commit b473b46 (run 47511523426); current revision CI is separate.
+Four local load configurations and six payload stress scenarios: `../metrics/load_benchmark.json` and `../metrics/load_benchmark_raw.csv`. Request ID and JSON logs are implemented without payload content. GitHub Actions passed for reviewed implementation 67028e2 (run 47514794586). Later profiling changes require a separate run.
 
 ## Section 6. Reproducibility, Repository & Conclusions
 
@@ -55,4 +55,4 @@ Run `python -m src.train`, `python -m pytest -q`, `python -m uvicorn serving.app
 
 ## Reviewer follow-up
 
-Train-only CV grid search, sigmoid calibration, and validation threshold reoptimization: `../metrics/reviewer_diagnostics.json`. Both calibrated challengers tie at 475 vs frozen 472; retain tested forest and prefer LR for a prospective challenger. No test scoring or promotion. Training numeric class densities: `../figures/numeric_eda.png`. Retraining investigation: complete 30-day labelled cohort (n>=100, both classes) AP drop >0.05 below 0.6575, or two consecutive weekly PSI >=0.25 windows (n>=100); fresh holdout required. One-worker thread-pool contention is a hypothesis for load degradation, not profiled causality.
+Train-only CV grid search, sigmoid calibration, and validation threshold reoptimization: `../metrics/reviewer_diagnostics.json`. Both calibrated challengers tie at 475 vs frozen 472; retain tested forest and prefer LR for a prospective challenger. No test scoring or promotion. Training numeric class densities: `../figures/numeric_eda.png`. Retraining investigation: complete 30-day labelled cohort (n>=100, both classes) AP drop >0.05 below 0.6575, or two consecutive weekly PSI >=0.25 windows (n>=100); fresh holdout required. Paired one/two-worker resource measurements: `../metrics/worker_profile.json`; contention remains a causal hypothesis. At the next prospective-data checkpoint, compare calibrated LR in shadow mode and promote only after fresh labeled cost, calibration and reliability gates are met.

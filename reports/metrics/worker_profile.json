@@ -1,0 +1,3877 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 5,
+  "sampling_interval_seconds": 0.1,
+  "scope": "server parent and descendants; warmup and measured request phase incl. client setup; CPU percent per logical core; RSS sum may double-count shared pages; first CPU sample excluded",
+  "runs": [
+    {
+      "workers": 1,
+      "clients": 20,
+      "requests": 200,
+      "warmup": 12,
+      "success": 200,
+      "failures": 0,
+      "p50_ms": 230.379801,
+      "p95_ms": 423.84134094999996,
+      "p99_ms": 448.4213966099998,
+      "duration_seconds": 2.481558965999284,
+      "successful_rps": 80.59449835376498,
+      "model_versions_seen": [
+        "churn-v1-16320c9c1e-6540a2b1"
+      ],
+      "mean_cpu_percent_one_core": 106.04615384615384,
+      "peak_rss_mib": 193.22265625,
+      "samples": [
+        {
+          "elapsed_seconds": 0.003764872999454383,
+          "cpu_percent_one_core": 0.0,
+          "rss_mib": 188.828125
+        },
+        {
+          "elapsed_seconds": 0.10439666499951272,
+          "cpu_percent_one_core": 89.4,
+          "rss_mib": 189.734375
+        },
+        {
+          "elapsed_seconds": 0.20580647899987525,
+          "cpu_percent_one_core": 69.1,
+          "rss_mib": 189.94921875
+        },
+        {
+          "elapsed_seconds": 0.30659394299982523,
+          "cpu_percent_one_core": 118.9,
+          "rss_mib": 190.48046875
+        },
+        {
+          "elapsed_seconds": 0.40733854900008737,
+          "cpu_percent_one_core": 99.2,
+          "rss_mib": 190.9375
+        },
+        {
+          "elapsed_seconds": 0.508051582999542,
+          "cpu_percent_one_core": 109.2,
+          "rss_mib": 191.39453125
+        },
+        {
+          "elapsed_seconds": 0.6095705640000233,
+          "cpu_percent_one_core": 108.3,
+          "rss_mib": 191.80859375
+        },
+        {
+          "elapsed_seconds": 0.7101628860000346,
+          "cpu_percent_one_core": 109.3,
+          "rss_mib": 191.9765625
+        },
+        {
+          "elapsed_seconds": 0.8108539079994443,
+          "cpu_percent_one_core": 109.2,
+          "rss_mib": 192.0703125
+        },
+        {
+          "elapsed_seconds": 0.9114142479993461,
+          "cpu_percent_one_core": 109.4,
+          "rss_mib": 192.1875
+        },
+        {
+          "elapsed_seconds": 1.0120321129998047,
+          "cpu_percent_one_core": 109.3,
+          "rss_mib": 192.2421875
+        },
+        {
+          "elapsed_seconds": 1.1127682509995793,
+          "cpu_percent_one_core": 99.3,
+          "rss_mib": 192.359375
+        },
+        {
+          "elapsed_seconds": 1.2133706779995919,
+          "cpu_percent_one_core": 109.3,
+          "rss_mib": 192.4921875
+        },
+        {
+          "elapsed_seconds": 1.313994576999903,
+          "cpu_percent_one_core": 109.3,
+          "rss_mib": 192.58984375
+        },
+        {
+          "elapsed_seconds": 1.414970813999389,
+          "cpu_percent_one_core": 108.9,
+          "rss_mib": 192.6875
+        },
+        {
+          "elapsed_seconds": 1.515526026999396,
+          "cpu_percent_one_core": 99.4,
+          "rss_mib": 192.71484375
+        },
+        {
+          "elapsed_seconds": 1.617072160999669,
+          "cpu_percent_one_core": 118.2,
+          "rss_mib": 192.89453125
+        },
+        {
+          "elapsed_seconds": 1.7178224660001433,
+          "cpu_percent_one_core": 99.3,
+          "rss_mib": 192.9140625
+        },
+        {
+          "elapsed_seconds": 1.8184594079993985,
+          "cpu_percent_one_core": 109.3,
+          "rss_mib": 192.92578125
+        },
+        {
+          "elapsed_seconds": 1.9192176149999796,
+          "cpu_percent_one_core": 109.2,
+          "rss_mib": 192.9453125
+        },
+        {
+          "elapsed_seconds": 2.0198932289995355,
+          "cpu_percent_one_core": 99.2,
+          "rss_mib": 192.94921875
+        },
+        {
+          "elapsed_seconds": 2.120526527000038,
+          "cpu_percent_one_core": 109.3,
+          "rss_mib": 192.9609375
+        },
+        {
+          "elapsed_seconds": 2.221564886000124,
+          "cpu_percent_one_core": 118.7,
+          "rss_mib": 192.99609375
+        },
+        {
+          "elapsed_seconds": 2.322294979999242,
+          "cpu_percent_one_core": 109.2,
+          "rss_mib": 193.0546875
+        },
+        {
+          "elapsed_seconds": 2.422946955000043,
+          "cpu_percent_one_core": 109.3,
+          "rss_mib": 193.1015625
+        },
+        {
+          "elapsed_seconds": 2.5237080059996515,
+          "cpu_percent_one_core": 119.2,
+          "rss_mib": 193.16796875
+        },
+        {
+          "elapsed_seconds": 2.6248819129996264,
+          "cpu_percent_one_core": 98.8,
+          "rss_mib": 193.22265625
+        }
+      ],
+      "requests_raw": [
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 0,
+          "latency_ms": 56.963644,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 1,
+          "latency_ms": 426.475956,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 2,
+          "latency_ms": 313.010953,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 3,
+          "latency_ms": 241.117993,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 4,
+          "latency_ms": 335.567331,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 5,
+          "latency_ms": 200.144229,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 6,
+          "latency_ms": 271.446045,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 7,
+          "latency_ms": 263.590468,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 8,
+          "latency_ms": 240.686198,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 9,
+          "latency_ms": 101.042233,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 0,
+          "latency_ms": 151.356058,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 1,
+          "latency_ms": 334.70365,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 2,
+          "latency_ms": 254.324155,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 3,
+          "latency_ms": 217.461788,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 4,
+          "latency_ms": 384.115087,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 5,
+          "latency_ms": 299.200232,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 6,
+          "latency_ms": 162.159442,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 7,
+          "latency_ms": 165.344085,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 8,
+          "latency_ms": 233.529498,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 9,
+          "latency_ms": 132.227753,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 0,
+          "latency_ms": 256.709663,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 1,
+          "latency_ms": 209.896561,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 2,
+          "latency_ms": 174.341998,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 3,
+          "latency_ms": 436.875826,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 4,
+          "latency_ms": 276.700687,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 5,
+          "latency_ms": 309.195267,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 6,
+          "latency_ms": 394.314203,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 7,
+          "latency_ms": 220.155834,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 8,
+          "latency_ms": 131.699986,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 9,
+          "latency_ms": 33.26438,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 0,
+          "latency_ms": 257.663085,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 1,
+          "latency_ms": 209.87543,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 2,
+          "latency_ms": 199.71248,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 3,
+          "latency_ms": 273.034866,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 4,
+          "latency_ms": 386.570454,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 5,
+          "latency_ms": 300.902561,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 6,
+          "latency_ms": 160.46454,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 7,
+          "latency_ms": 176.376891,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 8,
+          "latency_ms": 129.498548,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 9,
+          "latency_ms": 53.698513,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 0,
+          "latency_ms": 259.961265,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 1,
+          "latency_ms": 406.116479,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 2,
+          "latency_ms": 271.949616,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 3,
+          "latency_ms": 191.253219,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 4,
+          "latency_ms": 195.183384,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 5,
+          "latency_ms": 231.866177,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 6,
+          "latency_ms": 309.058791,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 7,
+          "latency_ms": 96.749015,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 8,
+          "latency_ms": 239.655076,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 9,
+          "latency_ms": 130.376174,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 0,
+          "latency_ms": 251.401742,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 1,
+          "latency_ms": 409.185173,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 2,
+          "latency_ms": 271.603777,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 3,
+          "latency_ms": 191.218162,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 4,
+          "latency_ms": 226.328167,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 5,
+          "latency_ms": 162.42316,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 6,
+          "latency_ms": 229.140628,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 7,
+          "latency_ms": 313.416429,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 8,
+          "latency_ms": 143.66749,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 9,
+          "latency_ms": 91.389689,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 0,
+          "latency_ms": 261.105052,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 1,
+          "latency_ms": 250.463767,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 2,
+          "latency_ms": 210.66049,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 3,
+          "latency_ms": 217.528431,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 4,
+          "latency_ms": 151.558355,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 5,
+          "latency_ms": 232.18867,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 6,
+          "latency_ms": 298.035058,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 7,
+          "latency_ms": 328.547642,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 8,
+          "latency_ms": 251.891217,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 9,
+          "latency_ms": 170.577768,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 0,
+          "latency_ms": 256.912061,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 1,
+          "latency_ms": 334.97194,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 2,
+          "latency_ms": 318.85031,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 3,
+          "latency_ms": 218.949841,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 4,
+          "latency_ms": 228.450003,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 5,
+          "latency_ms": 309.998247,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 6,
+          "latency_ms": 247.256366,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 7,
+          "latency_ms": 255.976891,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 8,
+          "latency_ms": 59.529723,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 9,
+          "latency_ms": 154.298005,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 0,
+          "latency_ms": 245.851795,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 1,
+          "latency_ms": 210.108813,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 2,
+          "latency_ms": 251.633132,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 3,
+          "latency_ms": 241.844913,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 4,
+          "latency_ms": 257.419562,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 5,
+          "latency_ms": 288.283618,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 6,
+          "latency_ms": 113.468473,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 7,
+          "latency_ms": 162.269083,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 8,
+          "latency_ms": 238.70185,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 9,
+          "latency_ms": 146.316251,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 0,
+          "latency_ms": 239.241743,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 1,
+          "latency_ms": 409.085982,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 2,
+          "latency_ms": 243.838153,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 3,
+          "latency_ms": 279.274398,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 4,
+          "latency_ms": 169.466198,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 5,
+          "latency_ms": 263.170985,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 6,
+          "latency_ms": 207.260049,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 7,
+          "latency_ms": 400.529043,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 8,
+          "latency_ms": 155.619799,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 9,
+          "latency_ms": 52.981933,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 0,
+          "latency_ms": 248.520054,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 1,
+          "latency_ms": 205.72726,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 2,
+          "latency_ms": 200.544583,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 3,
+          "latency_ms": 273.030996,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 4,
+          "latency_ms": 191.762702,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 5,
+          "latency_ms": 225.786621,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 6,
+          "latency_ms": 267.217506,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 7,
+          "latency_ms": 136.501637,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 8,
+          "latency_ms": 267.114055,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 9,
+          "latency_ms": 230.239584,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 0,
+          "latency_ms": 406.356737,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 1,
+          "latency_ms": 145.169375,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 2,
+          "latency_ms": 191.634659,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 3,
+          "latency_ms": 410.206199,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 4,
+          "latency_ms": 140.192472,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 5,
+          "latency_ms": 187.364049,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 6,
+          "latency_ms": 240.740908,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 7,
+          "latency_ms": 205.424219,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 8,
+          "latency_ms": 239.190408,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 9,
+          "latency_ms": 223.061913,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 0,
+          "latency_ms": 423.702677,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 1,
+          "latency_ms": 146.618221,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 2,
+          "latency_ms": 193.724438,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 3,
+          "latency_ms": 154.05364,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 4,
+          "latency_ms": 285.929996,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 5,
+          "latency_ms": 285.782113,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 6,
+          "latency_ms": 321.283123,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 7,
+          "latency_ms": 195.54467,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 8,
+          "latency_ms": 308.95554,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 9,
+          "latency_ms": 96.214043,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 0,
+          "latency_ms": 429.402741,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 1,
+          "latency_ms": 256.305388,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 2,
+          "latency_ms": 357.746253,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 3,
+          "latency_ms": 277.622328,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 4,
+          "latency_ms": 292.540338,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 5,
+          "latency_ms": 217.753746,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 6,
+          "latency_ms": 164.220247,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 7,
+          "latency_ms": 138.668405,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 8,
+          "latency_ms": 185.837113,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 9,
+          "latency_ms": 61.129665,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 0,
+          "latency_ms": 448.222167,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 1,
+          "latency_ms": 313.311215,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 2,
+          "latency_ms": 242.024156,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 3,
+          "latency_ms": 105.778645,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 4,
+          "latency_ms": 229.634926,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 5,
+          "latency_ms": 428.189591,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 6,
+          "latency_ms": 164.270686,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 7,
+          "latency_ms": 166.041962,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 8,
+          "latency_ms": 198.448226,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 9,
+          "latency_ms": 97.142393,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 0,
+          "latency_ms": 435.261407,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 1,
+          "latency_ms": 313.306918,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 2,
+          "latency_ms": 181.219693,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 3,
+          "latency_ms": 164.809173,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 4,
+          "latency_ms": 226.335488,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 5,
+          "latency_ms": 164.520033,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 6,
+          "latency_ms": 130.862204,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 7,
+          "latency_ms": 217.843789,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 8,
+          "latency_ms": 194.469323,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 9,
+          "latency_ms": 170.223892,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 0,
+          "latency_ms": 432.801579,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 1,
+          "latency_ms": 316.859563,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 2,
+          "latency_ms": 296.548433,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 3,
+          "latency_ms": 250.189007,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 4,
+          "latency_ms": 415.707995,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 5,
+          "latency_ms": 262.891028,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 6,
+          "latency_ms": 272.427128,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 7,
+          "latency_ms": 147.848339,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 8,
+          "latency_ms": 15.997011,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 9,
+          "latency_ms": 8.41463,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 0,
+          "latency_ms": 435.667634,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 1,
+          "latency_ms": 176.831329,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 2,
+          "latency_ms": 266.141034,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 3,
+          "latency_ms": 169.407451,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 4,
+          "latency_ms": 143.851501,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 5,
+          "latency_ms": 296.169905,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 6,
+          "latency_ms": 239.656378,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 7,
+          "latency_ms": 266.31531,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 8,
+          "latency_ms": 205.43828,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 9,
+          "latency_ms": 186.857154,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 0,
+          "latency_ms": 546.07808,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 1,
+          "latency_ms": 191.63502,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 2,
+          "latency_ms": 159.846555,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 3,
+          "latency_ms": 141.553783,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 4,
+          "latency_ms": 140.833533,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 5,
+          "latency_ms": 403.63837,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 6,
+          "latency_ms": 205.210114,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 7,
+          "latency_ms": 230.520018,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 8,
+          "latency_ms": 123.031097,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 9,
+          "latency_ms": 171.547999,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 0,
+          "latency_ms": 468.145128,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 1,
+          "latency_ms": 154.873286,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 2,
+          "latency_ms": 243.678178,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 3,
+          "latency_ms": 281.103167,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 4,
+          "latency_ms": 168.517362,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 5,
+          "latency_ms": 265.107263,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 6,
+          "latency_ms": 162.074137,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 7,
+          "latency_ms": 293.08178,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 8,
+          "latency_ms": 235.564755,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 9,
+          "latency_ms": 110.561198,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        }
+      ]
+    },
+    {
+      "workers": 2,
+      "clients": 20,
+      "requests": 200,
+      "warmup": 12,
+      "success": 200,
+      "failures": 0,
+      "p50_ms": 138.1651295,
+      "p95_ms": 235.1465338499999,
+      "p99_ms": 261.35530009999985,
+      "duration_seconds": 1.6015578280002956,
+      "successful_rps": 124.87841306967974,
+      "model_versions_seen": [
+        "churn-v1-16320c9c1e-6540a2b1"
+      ],
+      "mean_cpu_percent_one_core": 180.9823529411765,
+      "peak_rss_mib": 638.21484375,
+      "samples": [
+        {
+          "elapsed_seconds": 0.000920414000574965,
+          "cpu_percent_one_core": 0.0,
+          "rss_mib": 632.19140625
+        },
+        {
+          "elapsed_seconds": 0.10178830299992114,
+          "cpu_percent_one_core": 89.2,
+          "rss_mib": 633.13671875
+        },
+        {
+          "elapsed_seconds": 0.20287048699992738,
+          "cpu_percent_one_core": 108.9,
+          "rss_mib": 634.9765625
+        },
+        {
+          "elapsed_seconds": 0.30438630000026023,
+          "cpu_percent_one_core": 197.0,
+          "rss_mib": 636.02734375
+        },
+        {
+          "elapsed_seconds": 0.4059082710000439,
+          "cpu_percent_one_core": 236.4,
+          "rss_mib": 636.46484375
+        },
+        {
+          "elapsed_seconds": 0.5070303230004356,
+          "cpu_percent_one_core": 207.7,
+          "rss_mib": 636.7265625
+        },
+        {
+          "elapsed_seconds": 0.6099725140002192,
+          "cpu_percent_one_core": 204.10000000000002,
+          "rss_mib": 636.9140625
+        },
+        {
+          "elapsed_seconds": 0.710748477999914,
+          "cpu_percent_one_core": 208.3,
+          "rss_mib": 637.16015625
+        },
+        {
+          "elapsed_seconds": 0.8118804550003915,
+          "cpu_percent_one_core": 197.8,
+          "rss_mib": 637.2421875
+        },
+        {
+          "elapsed_seconds": 0.9129784830001881,
+          "cpu_percent_one_core": 217.60000000000002,
+          "rss_mib": 637.3671875
+        },
+        {
+          "elapsed_seconds": 1.013806969000143,
+          "cpu_percent_one_core": 188.5,
+          "rss_mib": 637.4375
+        },
+        {
+          "elapsed_seconds": 1.1145767389998582,
+          "cpu_percent_one_core": 208.4,
+          "rss_mib": 637.55078125
+        },
+        {
+          "elapsed_seconds": 1.216640407000341,
+          "cpu_percent_one_core": 225.39999999999998,
+          "rss_mib": 637.76953125
+        },
+        {
+          "elapsed_seconds": 1.3184669860002032,
+          "cpu_percent_one_core": 196.4,
+          "rss_mib": 637.859375
+        },
+        {
+          "elapsed_seconds": 1.4199455130001297,
+          "cpu_percent_one_core": 216.8,
+          "rss_mib": 637.98046875
+        },
+        {
+          "elapsed_seconds": 1.5207594280000194,
+          "cpu_percent_one_core": 158.7,
+          "rss_mib": 638.125
+        },
+        {
+          "elapsed_seconds": 1.623812466000345,
+          "cpu_percent_one_core": 106.7,
+          "rss_mib": 638.15234375
+        },
+        {
+          "elapsed_seconds": 1.724933862999933,
+          "cpu_percent_one_core": 108.8,
+          "rss_mib": 638.21484375
+        }
+      ],
+      "requests_raw": [
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 0,
+          "latency_ms": 52.681345,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 1,
+          "latency_ms": 261.214279,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 2,
+          "latency_ms": 110.874396,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 3,
+          "latency_ms": 116.195921,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 4,
+          "latency_ms": 152.955956,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 5,
+          "latency_ms": 178.477545,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 6,
+          "latency_ms": 146.850157,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 7,
+          "latency_ms": 150.938775,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 8,
+          "latency_ms": 122.476398,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 0,
+          "request": 9,
+          "latency_ms": 21.855462,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 0,
+          "latency_ms": 58.531989,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 1,
+          "latency_ms": 140.986273,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 2,
+          "latency_ms": 176.425622,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 3,
+          "latency_ms": 171.785973,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 4,
+          "latency_ms": 113.297979,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 5,
+          "latency_ms": 164.453481,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 6,
+          "latency_ms": 143.505974,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 7,
+          "latency_ms": 103.531086,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 8,
+          "latency_ms": 148.18811,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 1,
+          "request": 9,
+          "latency_ms": 82.961145,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 0,
+          "latency_ms": 196.527384,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 1,
+          "latency_ms": 186.714438,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 2,
+          "latency_ms": 130.93444,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 3,
+          "latency_ms": 165.348897,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 4,
+          "latency_ms": 152.148614,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 5,
+          "latency_ms": 132.548725,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 6,
+          "latency_ms": 65.444149,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 7,
+          "latency_ms": 83.859131,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 8,
+          "latency_ms": 136.769668,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 2,
+          "request": 9,
+          "latency_ms": 194.651155,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 0,
+          "latency_ms": 137.537937,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 1,
+          "latency_ms": 86.948754,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 2,
+          "latency_ms": 199.179189,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 3,
+          "latency_ms": 116.377949,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 4,
+          "latency_ms": 294.22135,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 5,
+          "latency_ms": 124.325547,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 6,
+          "latency_ms": 150.412721,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 7,
+          "latency_ms": 184.786232,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 8,
+          "latency_ms": 130.050165,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 3,
+          "request": 9,
+          "latency_ms": 56.110598,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 0,
+          "latency_ms": 213.628243,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 1,
+          "latency_ms": 213.74156,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 2,
+          "latency_ms": 57.128524,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 3,
+          "latency_ms": 152.775075,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 4,
+          "latency_ms": 83.846834,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 5,
+          "latency_ms": 116.184244,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 6,
+          "latency_ms": 194.17173,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 7,
+          "latency_ms": 159.665223,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 8,
+          "latency_ms": 198.463923,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 4,
+          "request": 9,
+          "latency_ms": 68.378549,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 0,
+          "latency_ms": 139.1649,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 1,
+          "latency_ms": 69.166428,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 2,
+          "latency_ms": 96.176259,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 3,
+          "latency_ms": 64.801228,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 4,
+          "latency_ms": 126.683569,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 5,
+          "latency_ms": 215.914861,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 6,
+          "latency_ms": 105.100254,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 7,
+          "latency_ms": 242.378815,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 8,
+          "latency_ms": 138.197222,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 5,
+          "request": 9,
+          "latency_ms": 134.202417,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 0,
+          "latency_ms": 113.065457,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 1,
+          "latency_ms": 180.559666,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 2,
+          "latency_ms": 155.671369,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 3,
+          "latency_ms": 151.650201,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 4,
+          "latency_ms": 219.520423,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 5,
+          "latency_ms": 156.420671,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 6,
+          "latency_ms": 171.744383,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 7,
+          "latency_ms": 130.694718,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 8,
+          "latency_ms": 220.935624,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 6,
+          "request": 9,
+          "latency_ms": 67.719411,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 0,
+          "latency_ms": 110.580143,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 1,
+          "latency_ms": 159.744705,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 2,
+          "latency_ms": 101.659193,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 3,
+          "latency_ms": 154.024382,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 4,
+          "latency_ms": 111.600833,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 5,
+          "latency_ms": 141.199192,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 6,
+          "latency_ms": 111.016434,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 7,
+          "latency_ms": 130.215208,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 8,
+          "latency_ms": 82.35627,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 7,
+          "request": 9,
+          "latency_ms": 126.084999,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 0,
+          "latency_ms": 140.043342,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 1,
+          "latency_ms": 187.459894,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 2,
+          "latency_ms": 165.394139,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 3,
+          "latency_ms": 160.694618,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 4,
+          "latency_ms": 241.96446,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 5,
+          "latency_ms": 140.554439,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 6,
+          "latency_ms": 185.327934,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 7,
+          "latency_ms": 244.723127,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 8,
+          "latency_ms": 83.910121,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 8,
+          "request": 9,
+          "latency_ms": 27.225935,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 0,
+          "latency_ms": 153.872644,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 1,
+          "latency_ms": 93.751924,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 2,
+          "latency_ms": 101.759616,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 3,
+          "latency_ms": 89.966663,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 4,
+          "latency_ms": 182.484427,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 5,
+          "latency_ms": 161.101471,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 6,
+          "latency_ms": 123.802228,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 7,
+          "latency_ms": 138.530517,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 8,
+          "latency_ms": 196.225745,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 9,
+          "request": 9,
+          "latency_ms": 53.168867,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 0,
+          "latency_ms": 241.044667,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 1,
+          "latency_ms": 275.316389,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 2,
+          "latency_ms": 129.207977,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 3,
+          "latency_ms": 73.605767,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 4,
+          "latency_ms": 180.244162,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 5,
+          "latency_ms": 122.641671,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 6,
+          "latency_ms": 160.868933,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 7,
+          "latency_ms": 141.23219,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 8,
+          "latency_ms": 133.812949,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 10,
+          "request": 9,
+          "latency_ms": 94.701145,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 0,
+          "latency_ms": 244.354896,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 1,
+          "latency_ms": 122.390682,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 2,
+          "latency_ms": 154.805031,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 3,
+          "latency_ms": 212.767232,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 4,
+          "latency_ms": 239.822469,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 5,
+          "latency_ms": 166.090077,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 6,
+          "latency_ms": 136.875574,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 7,
+          "latency_ms": 99.262729,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 8,
+          "latency_ms": 85.642694,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 11,
+          "request": 9,
+          "latency_ms": 106.055133,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 0,
+          "latency_ms": 160.975475,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 1,
+          "latency_ms": 159.422111,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 2,
+          "latency_ms": 197.62308,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 3,
+          "latency_ms": 127.961223,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 4,
+          "latency_ms": 167.756628,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 5,
+          "latency_ms": 108.08972,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 6,
+          "latency_ms": 115.186186,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 7,
+          "latency_ms": 177.075106,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 8,
+          "latency_ms": 128.768671,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 12,
+          "request": 9,
+          "latency_ms": 58.423865,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 0,
+          "latency_ms": 96.543194,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 1,
+          "latency_ms": 153.452767,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 2,
+          "latency_ms": 148.517339,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 3,
+          "latency_ms": 120.11232,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 4,
+          "latency_ms": 174.242857,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 5,
+          "latency_ms": 144.100594,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 6,
+          "latency_ms": 157.936366,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 7,
+          "latency_ms": 94.196263,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 8,
+          "latency_ms": 84.209577,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 13,
+          "request": 9,
+          "latency_ms": 112.336556,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 0,
+          "latency_ms": 169.871553,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 1,
+          "latency_ms": 76.66115,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 2,
+          "latency_ms": 99.7395,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 3,
+          "latency_ms": 91.993678,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 4,
+          "latency_ms": 64.063975,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 5,
+          "latency_ms": 110.333419,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 6,
+          "latency_ms": 108.404273,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 7,
+          "latency_ms": 89.733224,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 8,
+          "latency_ms": 186.269363,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 14,
+          "request": 9,
+          "latency_ms": 121.366194,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 0,
+          "latency_ms": 182.734064,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 1,
+          "latency_ms": 124.21255,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 2,
+          "latency_ms": 117.195541,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 3,
+          "latency_ms": 125.044789,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 4,
+          "latency_ms": 56.179829,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 5,
+          "latency_ms": 112.082848,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 6,
+          "latency_ms": 152.72368,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 7,
+          "latency_ms": 160.064751,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 8,
+          "latency_ms": 160.273207,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 15,
+          "request": 9,
+          "latency_ms": 66.339321,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 0,
+          "latency_ms": 234.900432,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 1,
+          "latency_ms": 146.4745,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 2,
+          "latency_ms": 141.992959,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 3,
+          "latency_ms": 105.881763,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 4,
+          "latency_ms": 181.184194,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 5,
+          "latency_ms": 205.904329,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 6,
+          "latency_ms": 190.880845,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 7,
+          "latency_ms": 111.000741,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 8,
+          "latency_ms": 136.072528,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 16,
+          "request": 9,
+          "latency_ms": 109.787953,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 0,
+          "latency_ms": 168.751416,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 1,
+          "latency_ms": 156.460325,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 2,
+          "latency_ms": 145.8965,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 3,
+          "latency_ms": 192.130558,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 4,
+          "latency_ms": 138.133037,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 5,
+          "latency_ms": 144.592582,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 6,
+          "latency_ms": 87.580788,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 7,
+          "latency_ms": 85.120846,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 8,
+          "latency_ms": 94.901289,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 17,
+          "request": 9,
+          "latency_ms": 63.627172,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 0,
+          "latency_ms": 194.365169,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 1,
+          "latency_ms": 226.10028,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 2,
+          "latency_ms": 148.253781,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 3,
+          "latency_ms": 234.221734,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 4,
+          "latency_ms": 173.940316,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 5,
+          "latency_ms": 156.347615,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 6,
+          "latency_ms": 188.566722,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 7,
+          "latency_ms": 103.685083,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 8,
+          "latency_ms": 59.320398,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 18,
+          "request": 9,
+          "latency_ms": 77.628969,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 0,
+          "latency_ms": 86.75879,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 1,
+          "latency_ms": 154.931186,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 2,
+          "latency_ms": 250.115357,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 3,
+          "latency_ms": 170.463183,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 4,
+          "latency_ms": 127.349389,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 5,
+          "latency_ms": 51.179186,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 6,
+          "latency_ms": 105.489917,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 7,
+          "latency_ms": 85.815051,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 8,
+          "latency_ms": 122.200952,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        },
+        {
+          "clients": 20,
+          "worker": 19,
+          "request": 9,
+          "latency_ms": 106.7439,
+          "status": 200,
+          "success": true,
+          "model_version": "churn-v1-16320c9c1e-6540a2b1"
+        }
+      ]
+    }
+  ]
+}
