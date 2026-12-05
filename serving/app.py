@@ -5,6 +5,8 @@ import json
 import math
 import os
 import logging
+import time
+import uuid
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -12,6 +14,12 @@ from .schemas import CustomerFeatures, PredictionResponse, HealthResponse
 from src.data_pipeline import FEATURES, sha256_file
 
 LOGGER=logging.getLogger(__name__)
+# Uvicorn configures its own logger; explicitly enable the request event stream.
+LOGGER.setLevel(logging.INFO)
+if not LOGGER.handlers:
+    handler=logging.StreamHandler()
+    handler.setFormatter(logging.Formatter('%(message)s'))
+    LOGGER.addHandler(handler)
 
 
 def create_app(model_dir: str|Path|None=None):
@@ -42,6 +50,21 @@ def create_app(model_dir: str|Path|None=None):
         app.state.runtime=None
 
     app=FastAPI(title='Telco Customer Churn - MLME',version='1.0.0',lifespan=lifespan)
+
+    @app.middleware('http')
+    async def trace_request(request, call_next):
+        request_id=uuid.uuid4().hex
+        start=time.perf_counter_ns()
+        status=500
+        try:
+            response=await call_next(request)
+            status=response.status_code
+            response.headers['X-Request-ID']=request_id
+            return response
+        finally:
+            LOGGER.info(json.dumps({'event':'http_request','request_id':request_id,
+                'route':request.scope.get('route').path if request.scope.get('route') else 'unmatched',
+                'method':request.method,'status':status,'latency_ms':(time.perf_counter_ns()-start)/1e6}))
 
     @app.get('/health',response_model=HealthResponse)
     def health():

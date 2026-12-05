@@ -1,0 +1,278 @@
+{
+  "model_version": "churn-v1-16320c9c1e-6540a2b1",
+  "model_sha256": "6540a2b15bce7a6df91d99fc876736704096dd8d1258d414695fb12b6c3e296d",
+  "source": "IBM Telco Customer Churn",
+  "scope": "Training EDA and validation diagnostics only; no test scoring or tuning; frozen artifact unchanged",
+  "train_rows": 4929,
+  "validation_rows": 1057,
+  "validation_fixed_threshold": {
+    "average_precision": 0.6286013618485545,
+    "roc_auc": 0.8335381736801555,
+    "precision": 0.4530386740331492,
+    "recall": 0.8754448398576512,
+    "f1": 0.5970873786407767,
+    "f1_macro": 0.6698615187777527,
+    "confusion_matrix": [
+      [
+        479,
+        297
+      ],
+      [
+        35,
+        246
+      ]
+    ],
+    "support": {
+      "negative": 776,
+      "positive": 281
+    },
+    "positive_prevalence": 0.26584673604541154,
+    "threshold": 0.28
+  },
+  "recall_at_precision": [
+    {
+      "minimum_precision": 0.5,
+      "recall": 0.8220640569395018,
+      "precision": 0.5010845986984815,
+      "threshold": 0.3871607863576591
+    },
+    {
+      "minimum_precision": 0.6,
+      "recall": 0.6548042704626335,
+      "precision": 0.6013071895424836,
+      "threshold": 0.54278714497889
+    },
+    {
+      "minimum_precision": 0.7,
+      "recall": 0.4875444839857651,
+      "precision": 0.7025641025641025,
+      "threshold": 0.6882310260692279
+    },
+    {
+      "minimum_precision": 0.8,
+      "recall": 0.06761565836298933,
+      "precision": 0.8260869565217391,
+      "threshold": 0.9117513342056268
+    }
+  ],
+  "cost_sensitivity": [
+    {
+      "fn_cost": 1,
+      "fixed_cost": 332.0,
+      "best_grid_threshold": 0.64,
+      "best_grid_cost": 198.0,
+      "constant_cost": 281
+    },
+    {
+      "fn_cost": 2,
+      "fixed_cost": 367.0,
+      "best_grid_threshold": 0.56,
+      "best_grid_cost": 316.0,
+      "constant_cost": 562
+    },
+    {
+      "fn_cost": 3,
+      "fixed_cost": 402.0,
+      "best_grid_threshold": 0.37,
+      "best_grid_cost": 383.0,
+      "constant_cost": 776
+    },
+    {
+      "fn_cost": 5,
+      "fixed_cost": 472.0,
+      "best_grid_threshold": 0.28,
+      "best_grid_cost": 472.0,
+      "constant_cost": 776
+    },
+    {
+      "fn_cost": 10,
+      "fixed_cost": 647.0,
+      "best_grid_threshold": 0.1,
+      "best_grid_cost": 614.0,
+      "constant_cost": 776
+    }
+  ],
+  "calibration": {
+    "brier_score": 0.15130593912901327,
+    "constant_train_prior_brier": 0.19517247794854917,
+    "mean_predicted": [
+      0.01606121206164754,
+      0.06332704280913297,
+      0.1472777315988819,
+      0.2401190104656912,
+      0.3764689015139197,
+      0.5161936353832748,
+      0.6832977105918056,
+      0.8565324095490978
+    ],
+    "fraction_positive": [
+      0.015037593984962405,
+      0.05303030303030303,
+      0.09848484848484848,
+      0.12878787878787878,
+      0.24242424242424243,
+      0.3106060606060606,
+      0.553030303030303,
+      0.7272727272727273
+    ]
+  },
+  "validation_ap_bootstrap_95_percentile_ci": [
+    0.5715135933585074,
+    0.6984229594408172
+  ],
+  "permutation_importance": [
+    {
+      "feature": "Contract",
+      "ap_decrease_mean": 0.06231703872145002,
+      "ap_decrease_sd": 0.010587836243873563
+    },
+    {
+      "feature": "tenure",
+      "ap_decrease_mean": 0.04009353104971236,
+      "ap_decrease_sd": 0.015495641646207111
+    },
+    {
+      "feature": "InternetService",
+      "ap_decrease_mean": 0.03182720857613799,
+      "ap_decrease_sd": 0.014154795900604145
+    },
+    {
+      "feature": "TotalCharges",
+      "ap_decrease_mean": 0.01782995229232991,
+      "ap_decrease_sd": 0.011339746015129904
+    },
+    {
+      "feature": "TechSupport",
+      "ap_decrease_mean": 0.009756873921334997,
+      "ap_decrease_sd": 0.005658989635039156
+    },
+    {
+      "feature": "OnlineSecurity",
+      "ap_decrease_mean": 0.009193444157278763,
+      "ap_decrease_sd": 0.007451023615184255
+    },
+    {
+      "feature": "MultipleLines",
+      "ap_decrease_mean": 0.006454766697539837,
+      "ap_decrease_sd": 0.003127964122933471
+    },
+    {
+      "feature": "StreamingMovies",
+      "ap_decrease_mean": 0.0036413788897158516,
+      "ap_decrease_sd": 0.005788356839322191
+    },
+    {
+      "feature": "Partner",
+      "ap_decrease_mean": 0.002458073092803148,
+      "ap_decrease_sd": 0.003690542762653119
+    },
+    {
+      "feature": "MonthlyCharges",
+      "ap_decrease_mean": 0.0023057463692867765,
+      "ap_decrease_sd": 0.006402414860976979
+    },
+    {
+      "feature": "PhoneService",
+      "ap_decrease_mean": 0.000255935536605123,
+      "ap_decrease_sd": 0.0004916353746308754
+    },
+    {
+      "feature": "OnlineBackup",
+      "ap_decrease_mean": -0.0007523550349322727,
+      "ap_decrease_sd": 0.004047736831731718
+    },
+    {
+      "feature": "SeniorCitizen",
+      "ap_decrease_mean": -0.0018029056900127128,
+      "ap_decrease_sd": 0.002266612561526936
+    },
+    {
+      "feature": "PaymentMethod",
+      "ap_decrease_mean": -0.0027881752341471387,
+      "ap_decrease_sd": 0.011426516742385805
+    },
+    {
+      "feature": "PaperlessBilling",
+      "ap_decrease_mean": -0.002795939638336531,
+      "ap_decrease_sd": 0.005359780474531138
+    },
+    {
+      "feature": "gender",
+      "ap_decrease_mean": -0.00287201040639824,
+      "ap_decrease_sd": 0.0009467674369773181
+    },
+    {
+      "feature": "DeviceProtection",
+      "ap_decrease_mean": -0.00516944873774543,
+      "ap_decrease_sd": 0.002199497103396515
+    },
+    {
+      "feature": "StreamingTV",
+      "ap_decrease_mean": -0.006021710600330232,
+      "ap_decrease_sd": 0.004536669873637701
+    },
+    {
+      "feature": "Dependents",
+      "ap_decrease_mean": -0.00897307341094793,
+      "ap_decrease_sd": 0.008730360517694682
+    }
+  ],
+  "train_churn_by_category": {
+    "Contract": [
+      {
+        "category": "Month-to-month",
+        "n": 2708,
+        "churn_rate": 0.4309453471196455
+      },
+      {
+        "category": "One year",
+        "n": 1022,
+        "churn_rate": 0.10665362035225048
+      },
+      {
+        "category": "Two year",
+        "n": 1199,
+        "churn_rate": 0.026688907422852376
+      }
+    ],
+    "InternetService": [
+      {
+        "category": "DSL",
+        "n": 1701,
+        "churn_rate": 0.18988830099941212
+      },
+      {
+        "category": "Fiber optic",
+        "n": 2154,
+        "churn_rate": 0.4220055710306407
+      },
+      {
+        "category": "No",
+        "n": 1074,
+        "churn_rate": 0.07076350093109869
+      }
+    ],
+    "PaymentMethod": [
+      {
+        "category": "Bank transfer (automatic)",
+        "n": 1072,
+        "churn_rate": 0.15858208955223882
+      },
+      {
+        "category": "Credit card (automatic)",
+        "n": 1066,
+        "churn_rate": 0.15103189493433397
+      },
+      {
+        "category": "Electronic check",
+        "n": 1660,
+        "churn_rate": 0.4566265060240964
+      },
+      {
+        "category": "Mailed check",
+        "n": 1131,
+        "churn_rate": 0.19363395225464192
+      }
+    ]
+  }
+}

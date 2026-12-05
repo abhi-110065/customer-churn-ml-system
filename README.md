@@ -137,7 +137,7 @@ python -m scripts.check_project
 
 ![Monitoring diagram](reports/figures/monitoring_architecture.png)
 
-Example, using the **synthetically altered** demo window against the current IBM training reference. The exact synthetic window used in the recorded experiment is included in `data/fixtures/`; it contains no IBM customer records:
+Example, using the **synthetically altered** demo window against the current IBM training reference:
 
 ```bash
 python -m src.monitoring --reference artifacts/drift_reference.json --csv data/fixtures/SYNTHETIC_DRIFT_ALTERED.csv --out reports/metrics/drift_synthetic_experiment.json --synthetic-demo
@@ -162,13 +162,13 @@ Only when IBM data training, matching HTTP benchmarking, and public GitHub publi
 python -m scripts.build_report --final --student-name "Your Actual Full Name" --student-id "YOUR_REAL_ID" --repo "https://github.com/your-real-username/your-real-repository"
 ```
 
-A final report is **blocked** if the trained artifact is synthetic, if the benchmark model version is different, or if name, ID or repository URL are missing. The resulting output follows `MLME_Assignment_<Student_ID>_<Full_Name>.pdf`. A final report needs manual public-link verification and personal review before LMS submission; The repository URL must be confirmed accessible with the full project contents before submission.
+A final report is **blocked** if the trained artifact is synthetic, if the benchmark model version is different, or if name, ID or repository URL are missing. The resulting output follows `MLME_Assignment_<Student_ID>_<Full_Name>.pdf`. A final report needs manual public-link verification and personal review before LMS submission; we cannot publish to your GitHub account in an offline environment.
 
 See `reports/report_source/rubric_checklist.md` for evidence references and remaining blockers.
 
 ## 10. Public GitHub publishing (after reviewing what will be uploaded)
 
-If publishing to a different repository, create a **new public** repository in your own GitHub account, without auto-generating a README. Inspect `git status` and verify no secrets, personal records, synthetic datasets mistaken for real experiments or private files are staged. From the project root:
+Create a **new public** repository in your own GitHub account, without auto-generating a README. Inspect `git status` and verify no secrets, personal records, synthetic datasets mistaken for real experiments or private files are staged. From the project root:
 
 ```bash
 git init
@@ -180,15 +180,25 @@ git remote add origin https://github.com/YOUR_ACTUAL_USERNAME/YOUR_ACTUAL_REPOSI
 git push -u origin main
 ```
 
-**The URL above is a command template, NOT a repository claim or final PDF link.** Set an actual public repo URL only after it exists. The raw IBM CSV and trained Joblib are excluded from Git; `python -m src.train` regenerates them. If you intend to ship model artifacts instead, review licensing, file provenance and trust boundaries first. The intended public repository is https://github.com/abhi-110065/customer-churn-ml-system. The repository was created and verified accessible; the initial project push was not yet verified when this snapshot was prepared.
+**The URL above is a command template, NOT a repository claim or final PDF link.** Set an actual public repo URL only after it exists. The raw IBM CSV and trained Joblib are excluded from Git; `python -m src.train` regenerates them. If you intend to ship model artifacts instead, review licensing, file provenance and trust boundaries first. Repository creation and authenticated pushing were not performed in this environment.
 
 ## 11. Known limitations and integrity
 
 - Direct download was network-blocked in the authoring sandbox; the user supplied the canonical CSV and its checksum matched. IBM training and matching HTTP benchmarking were executed.
-- All 28 automated regression and IBM artifact integration tests passed on Linux 3.13.5; Windows 3.11 is *not verified*.
+- All 31 automated regression and IBM artifact integration tests passed on Linux 3.13.5; Windows 3.11 is *not verified*.
 - No company intervention-cost records, timestamps, prospective live traffic, protected-group audit or causal uplift measurements exist.
 - Model selection and decision-threshold tuning share the validation partition; monitor overfitting/threshold stability with prospective data.
-- Batch deployments, auth, rate limiting, TLS, concurrency, storage infrastructure and durable metric aggregation are not implemented in this local academic demo.
+- Batch deployments, auth, rate limiting, TLS, production concurrency scaling, storage infrastructure and durable metric aggregation are not implemented in this local academic demo.
 - Dataset data rights and operational policies must be reassessed before real customer data is used.
 
 **Third-party credit:** IBM example data repository; NumPy, Pandas, Scikit-learn, SciPy, FastAPI, Pydantic, Joblib, HTTPX, Pytest, Matplotlib and ReportLab. See the applicable projects' licenses for their full terms.
+
+## 12. Enhanced validation and operational evidence
+
+The original frozen IBM model and test metrics are unchanged. Run `python -m scripts.extended_evaluation` after training to reproduce training-only category EDA and validation-only Recall@Precision, Brier score/reliability, AP bootstrap interval, permutation importance and hypothetical cost sensitivity. These diagnostics do not alter the model or threshold. Model checksum and split ID digests are checked before analysis.
+
+While the API is running, execute `python -m serving.load_benchmark --url http://127.0.0.1:8000/predict`. Four closed-loop client configurations (1/5/10/20, 200 measured requests each, 12 warm-ups each) plus 120 repeated robustness requests are recorded in `reports/metrics/load_benchmark.json` and `load_benchmark_raw.csv`. Identical request payloads do not establish realistic capacity; throughput includes client setup. Request middleware emits JSON route, method, status, request ID and latency without payloads. This is local logging, not deployed observability. Use `python -m pytest -q --junitxml=reports/metrics/pytest_results.xml` to recreate test evidence. The CI workflow is configured for Python 3.13; remote execution must be checked after publication. Do not claim it has passed until verified.
+
+**Rollback:** retain a versioned, trusted prior artifact directory; suspend promotion on sustained errors or latency degradation, restore the previous pipeline/metadata/schema/reference bundle atomically, restart, verify `/health` and compare a known smoke payload. Do not load untrusted serialized files. Revalidate score-time feature availability and calibration before production use.
+
+When regenerating recorded results, run the sequential and concurrent benchmarks against the newly generated artifact and regenerate `python -m scripts.extended_evaluation`; do not mix artifact versions. `python -m scripts.build_report` regenerates the public draft; the personal final report is generated locally with `--final` and student details. The public repository intentionally excludes the personal final PDF and student ID.

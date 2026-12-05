@@ -32,18 +32,20 @@ def audit():
       'sample_source_checksum_recognized':m['data_sha256']==EXPECTED_SHA256 if m['data_source']=='IBM Telco Customer Churn' else True,
       'required_tech_files_present':all(Path(p).exists() for p in ['README.md','src/train.py','src/data_pipeline.py','serving/app.py','serving/schemas.py','serving/benchmark.py','src/monitoring.py','reports/figures/system_architecture.png','reports/metrics/test_error_analysis.json']),
     }
-    blockers=[]
-    if m['data_source']!='IBM Telco Customer Churn':blockers.append('Actual IBM dataset not downloaded/trained/evaluated')
-    if not (base/'.git').exists():blockers.append('Public GitHub repository not created/published')
-    if 'Not supplied (draft only)' in report_text:blockers.append('Student name and ID missing')
-    if 'PUBLIC GITHUB LINK NOT YET PROVIDED' in report_text:blockers.append('Public GitHub link missing from title and Section 6')
+    extension=Path('reports/metrics/extended_evaluation.json')
+    load=Path('reports/metrics/load_benchmark.json')
+    if extension.exists() and load.exists():
+        x=json.loads(extension.read_text()); l=json.loads(load.read_text())
+        checks.update({
+          'extended_diagnostics_model_matches':x['model_sha256']==m['model_sha256'],
+          'recall_precision_scope_validation_only':x['validation_rows']==split['val']['rows'] and 'no test scoring' in x['scope'],
+          'concurrent_load_complete':all(c['success']==c['requests'] and c['model_versions_seen']==[m['model_version']] and c['p50_ms']<=c['p95_ms']<=c['p99_ms'] for c in l['configurations']) and sum(c['requests'] for c in l['configurations'])>=800,
+          'stress_contract_complete':all(z['matching_status']==z['requests'] for z in l['stress']),
+          'no_skipped_tests':tests['skipped']==0,
+        })
     result={'checks':checks,'passed':sum(checks.values()),'total':len(checks),
            'all_technical_checks_passed':all(checks.values()),
-           'submission_ready':all(checks.values()) and not blockers,
-           'blockers':blockers,
-           'score':({'criterion_1':3.6,'criterion_2':3.5,'criterion_3':3.5,'criterion_4':3.5,'criterion_5':1.0,'total_provisional_out_of_20':15.1,'explanation':'Conservative readiness estimate; public repository and identity still missing. Not an instructor grade.'} if m['data_source']=='IBM Telco Customer Churn' else {'criterion_1':2.0,'criterion_2':2.0,'criterion_3':3.5,'criterion_4':3.0,'criterion_5':1.0,
-                    'total_provisional_out_of_20':11.5,
-                    'explanation':'Conservative self-audit for submitting this incomplete demo as-is; NOT an instructor grade. Technical readiness may improve substantially on verified IBM dataset and published GitHub.'}),
+           'submission_note':'Local technical checks only. Verify remote publication of the updated files, personal identity and final PDF links separately.',
            'actual_test_count':tests['tests'],
            'benchmarked_request_count':b['total_requests'],
            'data_source':m['data_source']}

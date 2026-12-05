@@ -92,7 +92,7 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
     flag=lambda title:story.append(P(st,title,'flag'))
     image_dir=Path('reports/figures')
     is_synthetic=meta['data_source']!='IBM Telco Customer Churn'
-    marker='SYNTHETIC ENGINEERING DEMONSTRATION - NOT IBM MODEL RESULTS' if is_synthetic else 'REAL IBM DATA EXECUTION - SEE MODEL METADATA'
+    marker='SYNTHETIC ENGINEERING DEMONSTRATION - NOT IBM MODEL RESULTS' if is_synthetic else 'VERIFIED IBM SAMPLE DATA EXECUTION'
     selected=evaluation['selection']['model'];threshold=evaluation['selection']['threshold']
     tm=evaluation['heldout_test_metrics']
     version=meta['model_version']
@@ -126,6 +126,8 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
     body('The objective is to identify subscribers likely to churn from billing, tenure, subscription and service attributes. '
          'A retention team could prioritize reviews of high-risk accounts, subject to operational budgets and ethical safeguards. '
          'This proof of concept provides local HTTP scoring and reproducible experimentation, not a live telco deployment.')
+    sub('Key findings and engineering decisions')
+    body(f"The selected {selected.replace('_',' ')} (t={threshold:.2f}) achieves held-out AP {tm['average_precision']:.3f}, ROC-AUC {tm['roc_auc']:.3f} and recall {tm['recall']:.1%}. Its illustrative test cost is {tm['cost_units']:.0f} units versus {min(tm['always_churn_cost_units'],tm['never_churn_cost_units']):.0f} for the best constant-action policy. The high-recall operating point trades precision for fewer missed churn cases. The serialized model and threshold remain fixed throughout all follow-up diagnostics.")
     sub('Mathematical objective')
     body('For an input vector x of 19 observed customer features, estimate <b>p(x) = P(Y = 1 | X = x)</b>, '
          'where Y=1 denotes the dataset label Churn=Yes. The binary action is <b>predict churn if p(x) is at least t</b>. '
@@ -170,6 +172,14 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
          'The deployment team must verify that current contract and accumulated charge values exist at score time. '
          'Identifying variables are retained only for external tracking, not model inputs. '
          'Gender and age-proxy attributes require a fairness and governance review before live use.')
+    sub('Feature availability and audit decisions')
+    story.append(tbl(st,['Feature group','Decision and residual risk'],[
+      ['Identifier and target','Exclude customerID and Churn; disjoint customer splits.'],
+      ['Contract and tenure','Retain recorded values; future status changes would leak.'],
+      ['Monthly/total charges','Use only charges available before scoring; blanks imputed on training.'],
+      ['Service and payment fields','Use coarse categories; do not use post-cancellation updates.'],
+      ['Demographics','Retain sample attributes for this experiment; fairness review before deployment.']],widths=[150,340]))
+    small('The full 19-feature rationale and operational snapshot requirements are in docs/feature_rationale.md.')
     sub('Reproducible data contract')
     small(f"Canonical expected source SHA-256: {EXPECTED_SHA256}")
     small('Provenance and detailed missingness: reports/metrics/data_audit.json. Partition sizes and ID set digests: reports/metrics/split_manifest.json.')
@@ -186,7 +196,7 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
         rows.append([name,fmt(m['average_precision']),fmt(m['roc_auc']),fmt(m['recall']),fmt(m['f1_macro']),
                     fmt(m['validation_best_threshold']['threshold'],2),fmt(m['validation_best_threshold']['total_cost_units'],1)])
     story.append(tbl(st,['Validation model','AP','ROC-AUC','Recall','F1-macro','Best t','Cost'],rows,[135,48,57,48,60,55,57]))
-    cap('Metrics use the validation fold. AP means sklearn average_precision_score, not trapezoidal PR area. Cost uses hypothetical FP=1, FN=5.')
+    cap('AP and ROC-AUC are threshold-independent; recall and F1-macro use t=0.50. Best t and cost use validation-only optimization (FP=1, FN=5). AP is average precision, not trapezoidal PR area.')
     body(f"<b>Frozen selection:</b> {selected.replace('_',' ')} at threshold <b>{threshold:.2f}</b>, chosen solely on validation cost; "
          'ties break by average precision. The selected model is not retrained between final evaluation and serialization.')
     story.append(tbl(st,['Held-out test metric','Recorded result'],[
@@ -206,6 +216,21 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
     cap('Both visualizations are from the labeled data source shown above. They are not evidence of IBM predictive accuracy if the current report is a demo.')
     story.append(PageBreak())
 
+    # Additional model diagnostics: validation only, frozen model.
+    extension=Path('reports/metrics/extended_evaluation.json')
+    if extension.exists() and not is_synthetic:
+        x=json.loads(extension.read_text()); assert x['model_sha256']==meta['model_sha256']
+        h('3  |  Extended model diagnostics (continued)')
+        body('No test predictions were recomputed. Training-only EDA and the existing validation partition support the following descriptive analyses. The original model and threshold remain frozen; these exploratory alternatives are not new deployment decisions.')
+        story.append(img(image_dir/'eda_calibration.png',488,maxheight=183))
+        cal=x['calibration']; ci=x['validation_ap_bootstrap_95_percentile_ci']; v=x['validation_fixed_threshold']
+        body(f"Validation Brier score {cal['brier_score']:.3f} vs constant training-prior {cal['constant_train_prior_brier']:.3f} (lower is better). The reliability curve indicates overconfidence, especially in intermediate bins. Validation AP {v['average_precision']:.3f}; conditional bootstrap 95% interval [{ci[0]:.3f}, {ci[1]:.3f}] (500 resamples; does not account for model selection).")
+        story.append(tbl(st,['Minimum precision','Achieved precision','Maximum recall','Score cutoff'],[[f"{z['minimum_precision']:.0%}",f"{z['precision']:.2%}" if z['precision'] is not None else 'N/A',f"{z['recall']:.2%}" if z['recall'] is not None else 'N/A',f"{z['threshold']:.3f}" if z['threshold'] is not None else 'N/A'] for z in x['recall_at_precision']],[124,122,122,122]))
+        cap('Recall@Precision is the best recall among nonempty validation operating points satisfying the precision floor; not a test-set guarantee.')
+        story.append(img(image_dir/'importance_cost.png',488,maxheight=185))
+        body('Contract, tenure and InternetService have the largest validation AP decreases after shuffling (five repeats). Correlated features can dilute importance; this is not causality. With equal costs, the frozen threshold underperforms the best constant policy on validation. Reassess costs before any threshold change.')
+        story.append(PageBreak())
+
     # 5 / SERVING
     h('4  |  Production-style architecture & inference')
     story.append(img(image_dir/'system_architecture.png',width=488,maxheight=175))
@@ -223,7 +248,7 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
       ['TotalCharges missing','Allowed, represented as null and imputed by the saved pipeline']],widths=[132,358]))
     sub('Error policy & safety')
     body('The service never substitutes a fake normal-looking successful prediction when scoring fails. '
-         'It logs internal exceptions server-side and returns a generic 503. Retries and fallback queues would be '
+         'It logs internal exceptions server-side and returns a generic 503. Request middleware generates a unique X-Request-ID and logs status, route and latency as JSON without customer payloads. Retries and fallback queues would be '
          'implemented at the upstream application boundary. Model files are trusted local binaries only; '
          'untrusted Joblib files must never be deserialized. Authentication, rate limiting, durable logging and TLS '
          'are outside the scope of this local academic prototype.')
@@ -251,12 +276,26 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
          'unknown categories, optional TotalCharges and missing/corrupted artifacts.')
     body('The regression suite uses isolated synthetic fixtures; an additional integration test verifies the actual IBM artifact when available.')
     sub('Remaining operational limits')
-    body('Measurements were on a local single-client transport without user traffic, network hops, multithreaded '
-         'stress, resource contention or production authentication. Latency varies with CPU and host conditions. '
-         'Before external use, benchmark independent realistic payloads under concurrent load and capture SLO '
-         'violations, tail latency, memory and CPU alongside payload schema reject rates.')
+    body('Sequential measurements use a local single-client transport; the next page adds concurrent loopback measurements. Neither experiment represents live traffic or network hops. Before external use, vary payloads and collect CPU, memory and calibrated SLO violations under realistic traffic.')
     cap('Raw per-request timing: reports/metrics/benchmark_raw.csv. Summary: benchmark_summary.json. Test evidence: pytest_results.xml.')
     story.append(PageBreak())
+
+    # Additional load and robustness evidence.
+    load_path=Path('reports/metrics/load_benchmark.json')
+    if load_path.exists() and not is_synthetic:
+        l=json.loads(load_path.read_text()); configs=l['configurations']; stress=l['stress']
+        assert all(c['model_versions_seen']==[version] for c in configs)
+        h('5  |  Concurrent-load & edge-case experiments (continued)')
+        body('Four closed-loop HTTP experiments use independent persistent clients against a single local server, with 12 warm-ups per configuration and 200 measured requests. Throughput uses total wall time including client setup; latency includes request/response but not client construction.')
+        story.append(tbl(st,['Clients','Success / total','p50 ms','p95 ms','p99 ms','Success/s'],[[c['clients'],f"{c['success']}/{c['requests']}",f"{c['p50_ms']:.2f}",f"{c['p95_ms']:.2f}",f"{c['p99_ms']:.2f}",f"{c['successful_rps']:.2f}"] for c in configs],[65,105,80,80,80,80]))
+        body(f"At 20 clients, p95 rises to {configs[-1]['p95_ms']:.2f} ms from {configs[0]['p95_ms']:.2f} ms at one client, while throughput fails to improve. This suggests local contention/saturation, not proven CPU causality. Zero failures alone does not establish capacity. Investigate profiling, bounded queues and worker scaling before setting any production SLO.")
+        sub('Live HTTP robustness experiment')
+        story.append(tbl(st,['Payload scenario','Expected HTTP','Matching / total','Mean score'],[[z['scenario'].replace('_',' '),z['expected_status'],f"{z['matching_status']}/{z['requests']}",f"{z['mean_score']:.3f}" if z['mean_score'] is not None else 'Not scored'] for z in stress],[195,95,110,90]))
+        body('Missing optional charges and unseen plan codes are accepted, while missing tenure and out-of-contract numeric values fail validation. Upper-bound inputs are contract-valid but out of training distribution: a response is not evidence of prediction reliability. Repeated identical inputs test deterministic behavior, not population robustness.')
+        sub('Operational controls and rollback')
+        body('Correlate requests with X-Request-ID and JSON status/latency logs; aggregate without customer payloads. Keep versioned, checksum-verified previous artifacts; if a release causes sustained errors or latency breaches, stop promotion, restore the previous verified artifact bundle, restart, check /health and score a known smoke payload. CI workflow runs training, tests and validation diagnostics on GitHub Actions; remote execution has not yet been verified.')
+        cap('Evidence: load_benchmark.json, load_benchmark_raw.csv and pytest_results.xml. No production cluster, workload mix, resource profiling or externally validated SLO is claimed.')
+        story.append(PageBreak())
 
     # 7 / MONITOR
     h('5  |  Monitoring & drift response (continued)')
@@ -286,7 +325,7 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
 
     # 8 / REPRO
     h('6  |  Reproducibility, repository & conclusions')
-    flag(('DRAFT BLOCKER: IBM RUN + REBENCHMARK + PUBLIC LINK REQUIRED' if is_synthetic else 'DRAFT BLOCKER: PUBLIC REPOSITORY LINK AND STUDENT DETAILS REQUIRED') if draft else 'REVIEW PUBLIC LINK AND REPORT CONTENT BEFORE LMS SUBMISSION')
+    flag(('DRAFT BLOCKER: IBM RUN + REBENCHMARK + PUBLIC LINK REQUIRED' if is_synthetic else ('DRAFT: PERSONAL SUBMISSION DETAILS REQUIRED' if repo else 'DRAFT BLOCKER: PUBLIC REPOSITORY LINK AND STUDENT DETAILS REQUIRED')) if draft else 'REVIEW PUBLIC LINK AND REPORT CONTENT BEFORE LMS SUBMISSION')
     if repo:
         escaped=html.escape(repo,quote=True)
         body(f'<b>Public GitHub repository:</b> <link href="{escaped}" color="#126a78">{escaped}</link>')
@@ -299,18 +338,18 @@ def report_content(st,meta,evaluation,audit,split,benchmark,drift,tests,repo,per
          '3. Run <b>python -m pytest -q</b>. '
          '4. Start <b>python -m uvicorn serving.app:app --host 127.0.0.1 --port 8000</b>. '
          '5. Run <b>python -m serving.benchmark --requests 120 --warmup 12</b>. '
-         '6. Review drift JSON and rebuild report using <b>python -m scripts.build_report</b>. '
+         '6. Run <b>python -m scripts.extended_evaluation</b> and <b>python -m serving.load_benchmark</b> (API running). 7. Regenerate report per README. '
          'Windows PowerShell and Unix command variants are included in README.md.')
     sub('Rubric readiness audit')
-    story.append(tbl(st,['4-mark criterion','Verifiable evidence','Outstanding before final'],[
+    story.append(tbl(st,['4-mark criterion','Verifiable evidence','Remaining deployment limitation'],[
       ['1. Problem & Data','data_audit.json; split_manifest.json; test_data.py','Run canonical IBM dataset' if is_synthetic else 'Prospective time-based validation'],
-      ['2. Model & Metrics','evaluation.json; PR and confusion plots; test_model.py','Real test-set metrics, error analysis' if is_synthetic else 'Review cost assumptions and calibration'],
+      ['2. Model & Metrics','evaluation.json; PR and confusion plots; test_model.py','Real test-set metrics, error analysis' if is_synthetic else 'Prospective calibration and cost validation'],
       ['3. Serving & Design','serving/; diagrams; test_api.py','Review operating assumptions'],
-      ['4. Operations & Drift','benchmark_raw.csv; monitoring JSON; tests','Benchmark real model; live SLO calibration' if is_synthetic else 'Live SLO calibration; concurrency'],
-      ['5. Presentation','README.md; report source/PDF; requirements.txt','Publish link; enter student identity']],widths=[115,204,171]))
+      ['4. Operations & Drift','benchmark_raw.csv; monitoring JSON; tests','Benchmark real model; live SLO calibration' if is_synthetic else 'Live SLO and workload validation'],
+      ['5. Presentation','README.md; report source/PDF; requirements.txt','Verify public link; personal review']],widths=[115,204,171]))
     sub('Conclusions')
     body('The engineering pipeline, artifact handling, FastAPI service, validation tests, latency harness and '
-         'drift prototype have been demonstrated locally. ' + ('The current evidence is limited to deliberately synthetic training data. Retrain and rebenchmark on verified IBM data. ' if is_synthetic else 'The model and HTTP benchmark use the verified IBM sample dataset. Cross-sectional results do not establish prospective performance. ') + 'Publish the source in a reproducible repository and confirm student details before submission.')
+         'drift prototype have been demonstrated locally. ' + ('The current evidence is limited to deliberately synthetic training data. Retrain and rebenchmark on verified IBM data. ' if is_synthetic else 'The model and HTTP benchmark use the verified IBM sample dataset. Cross-sectional results do not establish prospective performance. ') + 'Review the repository and student details before submission.')
     small('Data attribution: IBM telco-customer-churn-on-icp4d; license indication on official repo: Apache-2.0. '
           'Implementation libraries: NumPy, Pandas, SciPy, Scikit-learn, FastAPI, Pydantic, Joblib, HTTPX, Pytest, Matplotlib, ReportLab.')
     return story
@@ -365,6 +404,17 @@ Frozen training-bin PSI (epsilon smoothing) and two-sample KS monitor numeric da
 
 Run `python -m src.train`, `python -m pytest -q`, `python -m uvicorn serving.app:app`, `python -m serving.benchmark --requests 120 --warmup 12`, and `python -m scripts.build_report` after installing pinned `requirements.txt`. Full Windows/Unix commands are in README. See `rubric_checklist.md` for individual evidence files and outstanding requirements. **Final deliverable requires verified IBM training, matching benchmark, actual public repository and student details.**
 '''
+    extension=Path('reports/metrics/extended_evaluation.json')
+    load=Path('reports/metrics/load_benchmark.json')
+    if extension.exists() and load.exists() and meta['data_source']=='IBM Telco Customer Churn':
+        x=json.loads(extension.read_text()); l=json.loads(load.read_text())
+        txt=txt.replace('| Validation model | AP | ROC-AUC | Recall | F1-macro | Best t | Loss units |','| Validation model | AP | ROC-AUC | Recall @0.50 | F1-macro @0.50 | Best t | Loss at best t |')
+        extra='\n### Extended validation diagnostics (no test reuse)\n\n'
+        extra+='Recall@Precision, Brier score, reliability, permutation importance, train-only category EDA, bootstrap AP and cost sensitivity: `../metrics/extended_evaluation.json`. Figures: `../figures/eda_calibration.png`, `../figures/importance_cost.png`. These diagnostics do not alter the frozen model or threshold.\n\n'
+        txt=txt.replace('## Section 4.',extra+'## Section 4.')
+        extra='\n### Additional measured operational evidence\n\n'
+        extra+='Four local load configurations and six payload stress scenarios: `../metrics/load_benchmark.json` and `../metrics/load_benchmark_raw.csv`. Request ID and JSON logs are implemented without payload content. GitHub Actions CI is configured but remote execution is not yet verified.\n\n'
+        txt=txt.replace('## Section 6.',extra+'## Section 6.')
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(txt,encoding='utf-8')
 

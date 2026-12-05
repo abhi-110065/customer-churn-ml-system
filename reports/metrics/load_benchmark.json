@@ -1,0 +1,130 @@
+{
+  "kind": "closed-loop local single server; independent persistent client per worker; elapsed includes client setup; one warmup per configuration; identical payload; no production SLO",
+  "url": "http://127.0.0.1:8765/predict",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "configurations": [
+    {
+      "clients": 1,
+      "requests": 200,
+      "warmup": 12,
+      "success": 200,
+      "failures": 0,
+      "p50_ms": 9.497597500000001,
+      "p95_ms": 11.181847499999998,
+      "p99_ms": 14.234221639999996,
+      "duration_seconds": 1.9413460209998448,
+      "successful_rps": 103.02130472186235,
+      "model_versions_seen": [
+        "churn-v1-16320c9c1e-6540a2b1"
+      ]
+    },
+    {
+      "clients": 5,
+      "requests": 200,
+      "warmup": 12,
+      "success": 200,
+      "failures": 0,
+      "p50_ms": 67.3302285,
+      "p95_ms": 123.31261860000001,
+      "p99_ms": 131.94750924999994,
+      "duration_seconds": 2.8342033769999944,
+      "successful_rps": 70.56656611978921,
+      "model_versions_seen": [
+        "churn-v1-16320c9c1e-6540a2b1"
+      ]
+    },
+    {
+      "clients": 10,
+      "requests": 200,
+      "warmup": 12,
+      "success": 200,
+      "failures": 0,
+      "p50_ms": 105.8120605,
+      "p95_ms": 152.34322744999997,
+      "p99_ms": 181.65426655,
+      "duration_seconds": 2.156031181000344,
+      "successful_rps": 92.76303689968205,
+      "model_versions_seen": [
+        "churn-v1-16320c9c1e-6540a2b1"
+      ]
+    },
+    {
+      "clients": 20,
+      "requests": 200,
+      "warmup": 12,
+      "success": 200,
+      "failures": 0,
+      "p50_ms": 207.18355150000002,
+      "p95_ms": 314.24251275,
+      "p99_ms": 383.35250163999973,
+      "duration_seconds": 2.216193517999727,
+      "successful_rps": 90.24482671554526,
+      "model_versions_seen": [
+        "churn-v1-16320c9c1e-6540a2b1"
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "scenario": "valid",
+      "expected_status": 200,
+      "requests": 20,
+      "matching_status": 20,
+      "statuses": {
+        "200": 20
+      },
+      "mean_score": 0.7795826108918766
+    },
+    {
+      "scenario": "missing_totalcharges",
+      "expected_status": 200,
+      "requests": 20,
+      "matching_status": 20,
+      "statuses": {
+        "200": 20
+      },
+      "mean_score": 0.7487793156454389
+    },
+    {
+      "scenario": "unseen_contract",
+      "expected_status": 200,
+      "requests": 20,
+      "matching_status": 20,
+      "statuses": {
+        "200": 20
+      },
+      "mean_score": 0.5751992286603439
+    },
+    {
+      "scenario": "valid_upper_bound",
+      "expected_status": 200,
+      "requests": 20,
+      "matching_status": 20,
+      "statuses": {
+        "200": 20
+      },
+      "mean_score": 0.6069895314283419
+    },
+    {
+      "scenario": "invalid_outlier",
+      "expected_status": 422,
+      "requests": 20,
+      "matching_status": 20,
+      "statuses": {
+        "422": 20
+      },
+      "mean_score": null
+    },
+    {
+      "scenario": "missing_tenure",
+      "expected_status": 422,
+      "requests": 20,
+      "matching_status": 20,
+      "statuses": {
+        "422": 20
+      },
+      "mean_score": null
+    }
+  ]
+}
