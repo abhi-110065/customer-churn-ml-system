@@ -27,7 +27,7 @@ def test_ibm_artifact_integration():
         r=client.post('/predict',json=EXAMPLE)
         assert r.status_code==200
         j=r.json()
-        assert j['churn_probability']==pytest.approx(p)
+        assert j['risk_score']==pytest.approx(p)
         assert j['threshold']==meta['decision_threshold']
         assert j['churn_prediction']==(p>=meta['decision_threshold'])
         assert j['model_version']==meta['model_version']

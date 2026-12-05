@@ -34,10 +34,12 @@ class CustomerFeatures(BaseModel):
         return v
 
 class PredictionResponse(BaseModel):
-    churn_probability:float=Field(ge=0,le=1)
-    churn_prediction:bool
-    threshold:float=Field(ge=0,le=1)
+    risk_score:float=Field(ge=0,le=1,description="Uncalibrated model risk score, or configured training prior when fallback=true; not an individual calibrated probability.")
+    churn_prediction:bool|None
+    threshold:float|None=Field(ge=0,le=1)
     model_version:str
+    fallback:bool=False
+    score_type:str="uncalibrated_model_score"
 
 class HealthResponse(BaseModel):
     status:str

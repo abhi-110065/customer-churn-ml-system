@@ -11,7 +11,7 @@ def test_benchmark_requires_100_requests(tmp_path):
 
 def test_benchmark_real_request_loop_with_mocked_transport(tmp_path,monkeypatch):
     actual_client=httpx.Client
-    transport=httpx.MockTransport(lambda request: httpx.Response(200,json={'churn_probability':.32,'model_version':'mock'}))
+    transport=httpx.MockTransport(lambda request: httpx.Response(200,json={'risk_score':.32,'model_version':'mock'}))
     monkeypatch.setattr(benchmark_module.httpx,'Client',lambda **kwargs:actual_client(transport=transport,**kwargs))
     summary=benchmark_module.benchmark('http://test/predict',100,5,tmp_path)
     assert summary['total_requests']==100

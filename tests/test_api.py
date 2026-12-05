@@ -23,8 +23,8 @@ def test_valid_prediction_probability_bounds_and_threshold(client,valid_payload)
     r=client.post('/predict',json=valid_payload)
     assert r.status_code==200,r.text
     j=r.json()
-    assert 0<=j['churn_probability']<=1
-    assert j['churn_prediction']==(j['churn_probability']>=j['threshold'])
+    assert 0<=j['risk_score']<=1
+    assert j['churn_prediction']==(j['risk_score']>=j['threshold'])
     assert 0<=j['threshold']<=1
 
 
@@ -34,7 +34,7 @@ def test_deterministic_and_matches_direct_pipeline(client,prepared,valid_payload
     assert r1==r2
     model=joblib.load(prepared/'artifacts/pipeline.joblib')
     frame=pd.DataFrame([[valid_payload[k] for k in FEATURES]],columns=FEATURES)
-    assert r1['churn_probability']==pytest.approx(model.predict_proba(frame)[0,1])
+    assert r1['risk_score']==pytest.approx(model.predict_proba(frame)[0,1])
 
 
 def test_missing_required_field_422(client,valid_payload):
@@ -61,7 +61,7 @@ def test_unseen_category_graceful(client,valid_payload):
     valid_payload['Contract']='unexpected-new-contract'
     r=client.post('/predict',json=valid_payload)
     assert r.status_code==200
-    assert 0<=r.json()['churn_probability']<=1
+    assert 0<=r.json()['risk_score']<=1
 
 
 def test_missing_totalcharges_is_supported(client,valid_payload):

@@ -1,8 +1,6 @@
 # Customer Churn Prediction - Technical Report Source
 
-**Status:** DRAFT: VERIFIED IBM RUN
 **Institution:** BITS Pilani WILP  
-**Student:** NOT PROVIDED | **Student ID:** NOT PROVIDED  
 **Public repository:** https://github.com/abhi-110065/customer-churn-ml-system  
 **Model version:** `churn-v1-16320c9c1e-6540a2b1`  
 **Source:** `IBM Telco Customer Churn`
@@ -36,21 +34,25 @@ Recall@Precision, Brier score, reliability, permutation importance, train-only c
 
 ## Section 4. Production System Architecture & Serving
 
-Architecture image: ../figures/system_architecture.png. The SHA-256 verified fitted pipeline is loaded once during FastAPI startup. `GET /health` responds ready with model version; `POST /predict` returns probability, decision, saved threshold and version. Invalid fields/ranges/malformed JSON -> HTTP 422; missing/corrupted artifact or scoring failure -> HTTP 503. Unknown categories follow OHE ignore policy while drift checks monitor their frequency. No fake success fallback.
+Architecture image: ../figures/system_architecture.png. The SHA-256 verified fitted pipeline is loaded once during FastAPI startup. `GET /health` responds ready with model version; `POST /predict` returns uncalibrated risk_score, decision, saved threshold, version and fallback flag. Invalid fields/ranges/malformed JSON -> HTTP 422; missing/corrupted artifact or scoring failure -> HTTP 503. Unknown categories follow OHE ignore policy while drift checks monitor their frequency. Default fail-closed; opt-in configured training prior is flagged as fallback, with null action and threshold. The exact artifact is included.
 
 ## Section 5. Benchmarking, Robustness & Monitoring
 
-**Actual local HTTP requests to an API serving the IBM Telco Customer Churn model**, sequential, after warm-up. **120** measured, **120** successful, **0** failures. p50 **9.58 ms**, p95 **12.69 ms**, p99 **15.55 ms**, mean **10.06 ms**, throughput **99.36 req/s**. This is not a concurrent-load or production latency claim. Raw times are in `../metrics/benchmark_raw.csv`.
+**Actual local HTTP requests to an API serving the IBM Telco Customer Churn model**, sequential, after warm-up. **120** measured, **120** successful, **0** failures. p50 **9.65 ms**, p95 **11.68 ms**, p99 **13.76 ms**, mean **9.95 ms**, throughput **100.52 req/s**. This is not a concurrent-load or production latency claim. Raw times are in `../metrics/benchmark_raw.csv`.
 
-Automated Pytest: **31** cases, **0** failures and **0** errors. Tests cover source schema, splits, train-only transformation, artifact equivalence, endpoint validation, corruption, unknown categories, missing TotalCharges, and benchmark integration. All figures and numeric outputs must agree with stored metrics.
+Automated Pytest: **34** cases, **0** failures and **0** errors. Tests cover source schema, splits, train-only transformation, artifact equivalence, endpoint validation, corruption, unknown categories, missing TotalCharges, and benchmark integration. All figures and numeric outputs must agree with stored metrics.
 
 Frozen training-bin PSI (epsilon smoothing) and two-sample KS monitor numeric data, while category TVD and unseen-rate track categorical distributions. Example alerts: PSI >=0.20, KS>=0.20, TVD>=0.20, missingness +5pp, unseen categories >=5%. Synthetic alteration produced 10 alerts: tenure:PSI>=0.20, tenure:KS>=0.20, MonthlyCharges:PSI>=0.20, TotalCharges:PSI>=0.20, TotalCharges:KS>=0.20, Dependents:TVD>=0.20, PhoneService:TVD>=0.20, MultipleLines:TVD>=0.20, Contract:TVD>=0.20, Contract:unseen>=5%. **These are NOT real production observations or calibrated thresholds.** Track p95/p99, HTTP 422/5xx, throughput, resource consumption daily; track labeled AP, calibration and recall only after delayed labels become available. Retraining requires cause analysis and prospective evaluation.
 
 
 ### Additional measured operational evidence
 
-Four local load configurations and six payload stress scenarios: `../metrics/load_benchmark.json` and `../metrics/load_benchmark_raw.csv`. Request ID and JSON logs are implemented without payload content. GitHub Actions CI is configured but remote execution is not yet verified.
+Four local load configurations and six payload stress scenarios: `../metrics/load_benchmark.json` and `../metrics/load_benchmark_raw.csv`. Request ID and JSON logs are implemented without payload content. GitHub Actions passed for commit b473b46 (run 47511523426); current revision CI is separate.
 
 ## Section 6. Reproducibility, Repository & Conclusions
 
-Run `python -m src.train`, `python -m pytest -q`, `python -m uvicorn serving.app:app`, `python -m serving.benchmark --requests 120 --warmup 12`, and `python -m scripts.build_report` after installing pinned `requirements.txt`. Full Windows/Unix commands are in README. See `rubric_checklist.md` for individual evidence files and outstanding requirements. **Final deliverable requires verified IBM training, matching benchmark, actual public repository and student details.**
+Run `python -m src.train`, `python -m pytest -q`, `python -m uvicorn serving.app:app`, `python -m serving.benchmark --requests 120 --warmup 12`, and `python -m scripts.build_report` after installing pinned `requirements.txt`. Full Windows/Unix commands are in README. See `rubric_checklist.md` for individual evidence files and outstanding requirements. The personal submission report is not stored in the public repository.
+
+## Reviewer follow-up
+
+Train-only CV grid search, sigmoid calibration, and validation threshold reoptimization: `../metrics/reviewer_diagnostics.json`. Both calibrated challengers tie at 475 vs frozen 472; retain tested forest and prefer LR for a prospective challenger. No test scoring or promotion. Training numeric class densities: `../figures/numeric_eda.png`. Retraining investigation: complete 30-day labelled cohort (n>=100, both classes) AP drop >0.05 below 0.6575, or two consecutive weekly PSI >=0.25 windows (n>=100); fresh holdout required. One-worker thread-pool contention is a hypothesis for load degradation, not profiled causality.

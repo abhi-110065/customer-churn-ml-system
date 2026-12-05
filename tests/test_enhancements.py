@@ -21,3 +21,21 @@ def test_request_id_unique_and_logged_without_payload(prepared,valid_payload,cap
     logs=[json.loads(x.message) for x in caplog.records if x.name=='serving.app' and x.message.startswith('{')]
     assert {x['status'] for x in logs}=={200,422}
     assert all('payload' not in x and 'latency_ms' in x for x in logs)
+
+def test_degraded_prior_is_explicit_and_has_no_automatic_action(tmp_path,valid_payload):
+    with TestClient(create_app(tmp_path,fallback_prior=.265368)) as c:
+        assert c.get('/health').status_code==503
+        r=c.post('/predict',json=valid_payload)
+        assert r.status_code==200
+        assert r.json()=={'risk_score':.265368,'churn_prediction':None,'threshold':None,'model_version':'fallback-prior-v1','fallback':True,'score_type':'configured_training_prior'}
+        assert c.post('/predict',json={}).status_code==422
+
+def test_normal_prediction_is_explicitly_uncalibrated(prepared,valid_payload):
+    with TestClient(create_app(prepared/'artifacts',fallback_prior=.265368)) as c:
+        body=c.post('/predict',json=valid_payload).json()
+        assert body['fallback'] is False and body['score_type']=='uncalibrated_model_score'
+        assert 'churn_probability' not in body
+
+def test_invalid_fallback_configuration_rejected(tmp_path):
+    with pytest.raises(ValueError):
+        create_app(tmp_path,fallback_prior=1.1)

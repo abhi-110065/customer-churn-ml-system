@@ -19,7 +19,7 @@ def run_load(url,clients,n=200,warmup=12):
                 try:
                     resp=c.post(url,json=EXAMPLE); status=resp.status_code
                     if status==200:
-                        body=resp.json(); version=body['model_version']; valid=0<=body['churn_probability']<=1 and body['churn_prediction']==(body['churn_probability']>=body['threshold'])
+                        body=resp.json(); version=body['model_version']; valid=not body.get('fallback',False) and 0<=body['risk_score']<=1 and body['churn_prediction']==(body['risk_score']>=body['threshold'])
                 except Exception as exc: status=type(exc).__name__
                 rows.append({'clients':clients,'worker':i,'request':j,'latency_ms':(time.perf_counter_ns()-start)/1e6,'status':status,'success':valid,'model_version':version})
         return rows
@@ -36,7 +36,7 @@ def run_stress(url,n=20):
             statuses=[]; scores=[]
             for _ in range(n):
                 r=c.post(url,json=payload); statuses.append(r.status_code)
-                if r.status_code==200: scores.append(r.json()['churn_probability'])
+                if r.status_code==200: scores.append(r.json()['risk_score'])
             results.append({'scenario':name,'expected_status':expected,'requests':n,'matching_status':statuses.count(expected),'statuses':{str(s):statuses.count(s) for s in set(statuses)},'mean_score':float(np.mean(scores)) if scores else None})
     return results
 

@@ -17,13 +17,17 @@
     "recall_precision_scope_validation_only": true,
     "concurrent_load_complete": true,
     "stress_contract_complete": true,
-    "no_skipped_tests": true
+    "no_skipped_tests": true,
+    "challenger_matches_frozen_model": true,
+    "challenger_train_validation_scope": true,
+    "challenger_cost_and_calibration_measured": true,
+    "numeric_eda_and_deployable_artifact_present": true
   },
-  "passed": 18,
-  "total": 18,
+  "passed": 22,
+  "total": 22,
   "all_technical_checks_passed": true,
   "submission_note": "Local technical checks only. Verify remote publication of the updated files, personal identity and final PDF links separately.",
-  "actual_test_count": 31,
+  "actual_test_count": 34,
   "benchmarked_request_count": 120,
   "data_source": "IBM Telco Customer Churn"
 }

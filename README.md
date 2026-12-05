@@ -4,7 +4,7 @@
 
 ## 1. Business question and scope
 
-Predict the likelihood of `Churn == Yes` for a customer using recorded contract, service, and billing attributes. The API returns a probability and a cost-tuned binary decision. A 1 false-positive : 5 false-negative cost ratio is a **hypothetical classroom scenario** and must not be interpreted as money or a real telco's retention costs.
+Predict the likelihood of `Churn == Yes` for a customer using recorded contract, service, and billing attributes. The API returns an explicitly uncalibrated risk score and a cost-tuned binary decision (or a flagged fallback with no decision). A 1 false-positive : 5 false-negative cost ratio is a **hypothetical classroom scenario** and must not be interpreted as money or a real telco's retention costs.
 
 The IBM file is cross-sectional, with no trustworthy observation/prediction dates: this project evaluates association with *observed churn*, **not validated next-month forecasting**. Full real deployment would require time-stamped prospective labels, a causally defensible feature availability window, consent/privacy controls, fairness review, and a time-based holdout.
 
@@ -15,7 +15,7 @@ The IBM file is cross-sectional, with no trustworthy observation/prediction date
 - Automated raw URL: `https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv`.
 - Expected source-file SHA-256: `16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91`.
 - The loader checks file SHA-256 **before modeling**; if the upstream version changes, it stops rather than silently mixing datasets.
-- Raw CSV is not in Git. The loader downloads automatically when internet is available. If offline, download the exact CSV yourself to `data/raw/Telco-Customer-Churn.csv` and re-run the training command.
+- Raw CSV is not in Git. The loader downloads automatically when internet is available for training or diagnostics. If offline, save the exact CSV to `data/raw/Telco-Customer-Churn.csv`. Serving uses the included model without the CSV.
 - This repository does not assert that all real-world data rights, consent requirements or sensitive-attribute fairness issues have been resolved for commercial deployments.
 
 ## 3. Architecture
@@ -52,15 +52,14 @@ mini-production-ml-system/
   reports/report_source/    # editable narrative and rubric audit
 ```
 
-## 5. Setup (Python 3.11+; tested on Linux Python 3.13.5)
+## 5. Setup (Python 3.13 recommended; tested on Linux Python 3.13.5)
 
 From the repository root. **Windows PowerShell:**
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m src.train
 python -m pytest -q
 python -m uvicorn serving.app:app --host 127.0.0.1 --port 8000
 ```
@@ -71,12 +70,11 @@ python -m uvicorn serving.app:app --host 127.0.0.1 --port 8000
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m src.train
 python -m pytest -q
 python -m uvicorn serving.app:app --host 127.0.0.1 --port 8000
 ```
 
-`python -m src.train` downloads the IBM CSV if not already present, checks its SHA-256, trains and creates the model and evaluation outputs. The shell commands above are **instructions, not verification that Windows or Python 3.11 were tested**; direct execution was performed in Linux with Python 3.13.5.
+The exact evaluated `artifacts/pipeline.joblib` is included and checksum-verified at startup; no training or raw CSV is needed to serve. SHA-256: `6540a2b15bce7a6df91d99fc876736704096dd8d1258d414695fb12b6c3e296d`. To reproduce training in a separate working copy, `python -m src.train` downloads the IBM CSV if absent, verifies its checksum, and regenerates the fitted pipeline, metadata and evaluation outputs. Do not overwrite the published evidence snapshot. The shell commands above are **instructions, not verification that Windows was tested**; direct execution was performed in Linux with Python 3.13.5.
 
 ### Local synthetic-mode engineering demo (NO IBM performance claims)
 
@@ -95,7 +93,7 @@ The demo is artificial and uses a different, invented target-generating mechanis
 
 `GET /health`: HTTP 200 when the artifact checksum, schema and model load correctly, otherwise HTTP 503.
 
-`POST /predict`: JSON object with **19 feature fields**; numeric `SeniorCitizen` (0/1), `tenure` (0..150), `MonthlyCharges` (0..10,000), optional/nullable `TotalCharges` (0..1,000,000), and 15 nonblank categorical fields. Unknown categories are accepted and transformed with `OneHotEncoder(handle_unknown='ignore')`, with production unseen-rate alerts. Extra fields or malformed payload return HTTP 422. Scoring failure returns 503, not a fake probability.
+`POST /predict`: JSON object with **19 feature fields**; numeric `SeniorCitizen` (0/1), `tenure` (0..150), `MonthlyCharges` (0..10,000), optional/nullable `TotalCharges` (0..1,000,000), and 15 nonblank categorical fields. Unknown categories are accepted and transformed with `OneHotEncoder(handle_unknown='ignore')`, with production unseen-rate alerts. Extra fields or malformed payload return HTTP 422. Response (normal): `risk_score` in [0,1], `churn_prediction`, `threshold`, `model_version`, `fallback=false`, `score_type=uncalibrated_model_score`. This replaces the earlier `churn_probability` field in API v1.1. The risk score is not a calibrated individual probability. Default scoring failure returns HTTP 503. Optional degraded mode: set `FALLBACK_PRIOR=0.26536822884966527` (1308/4929 from training only) before startup. A scoring or artifact failure then returns HTTP 200 with `fallback=true`, `score_type=configured_training_prior`, `model_version=fallback-prior-v1`, and null threshold/decision; clients must route these cases to review, never treat them as ordinary scores. `/health` remains 503 when the artifact is unavailable. Invalid requests remain 422.
 
 The following tested sample payload is stored in `serving/benchmark.py`. **PowerShell:**
 
@@ -143,49 +141,27 @@ Example, using the **synthetically altered** demo window against the current IBM
 python -m src.monitoring --reference artifacts/drift_reference.json --csv data/fixtures/SYNTHETIC_DRIFT_ALTERED.csv --out reports/metrics/drift_synthetic_experiment.json --synthetic-demo
 ```
 
-Reference bins and category proportions were fitted on **training data only**. Monitor PSI (frozen quantile binning with epsilon smoothing), two-sample KS, category Total Variation Distance, new-category rate, missingness, schema rejects; use stable nonempty windows (suggest >=100). Example triggers are PSI >= 0.20, KS >= 0.20, TVD >= 0.20, unseen >=5%, missingness +5 percentage points. They are **illustrative**, not empirically calibrated for real operations. Even a flagged distribution shift does not prove concept drift.
+Reference bins and category proportions were fitted on **training data only**. Monitor PSI (frozen quantile binning with epsilon smoothing), two-sample KS, category Total Variation Distance, new-category rate, missingness, schema rejects; use stable nonempty windows (suggest >=100). Example investigation alerts are PSI >= 0.20, KS >= 0.20, TVD >= 0.20, unseen >=5%, missingness +5 percentage points. They are **illustrative**, not empirically calibrated for real operations. Even a flagged distribution shift does not prove concept drift.
 
-For actual operations: input/schema checks and error rates daily (API/ops owner); distribution metrics weekly (data owner); and *label-dependent* PR-AUC, recall, precision, calibration, retention outcomes after delayed outcomes arrive (ML/model owner). An alert starts source investigation and root-cause analysis; retrain only after label-quality checks and holdout comparisons. On artifact loss/failure, report 503 and queue requests externally rather than issuing fake decisions. Escalate sustained p95/p99 increases or 5xx bursts; label-free PSI cannot by itself validate model quality.
+For actual operations: input/schema checks and error rates daily (API/ops owner); distribution metrics weekly (data owner); and *label-dependent* PR-AUC, recall, precision, calibration, retention outcomes after delayed outcomes arrive (ML/model owner). An alert starts source investigation and root-cause analysis; retrain only after label-quality checks and holdout comparisons. On artifact loss/failure, report 503 by default; optionally emit the explicitly flagged training-prior fallback with no action. Queue for review and alert operations. Open a retraining investigation if labeled AP on a complete 30-day cohort (at least 100 records and both classes) falls more than 0.05 below the frozen test reference 0.6575 or PSI is >=0.25 for two consecutive weekly windows (n>=100 each). Escalate sustained p95/p99 increases or 5xx bursts; label-free PSI cannot by itself validate model quality.
 
-## 9. Report regeneration and submission gate
+## 9. Reproducing the evidence
+
+The public report (`reports/MLME_Technical_Report.pdf`) and editable narrative describe the measured experiment. Run the diagnostic scripts in a separate working copy with the canonical dataset available; rerun benchmarks against the same model version before regenerating a report.
 
 ```bash
+python -m scripts.extended_evaluation
+python -m scripts.reviewer_diagnostics
 python -m scripts.create_diagrams
 python -m scripts.build_report
 ```
 
-This creates `reports/MLME_Technical_Report_DRAFT.pdf` with an explicit evidence-source label and draft submission warnings and an editable `reports/report_source/technical_report.md`.
+See `reports/report_source/rubric_checklist.md` for evidence references. The submitted personal PDF and student identifier are excluded from this public repository.
 
-Only when IBM data training, matching HTTP benchmarking, and public GitHub publication have been completed:
+## 10. Known limitations and integrity
 
-```bash
-python -m scripts.build_report --final --student-name "Your Actual Full Name" --student-id "YOUR_REAL_ID" --repo "https://github.com/your-real-username/your-real-repository"
-```
-
-A final report is **blocked** if the trained artifact is synthetic, if the benchmark model version is different, or if name, ID or repository URL are missing. The resulting output follows `MLME_Assignment_<Student_ID>_<Full_Name>.pdf`. A final report needs manual public-link verification and personal review before LMS submission; we cannot publish to your GitHub account in an offline environment.
-
-See `reports/report_source/rubric_checklist.md` for evidence references and remaining blockers.
-
-## 10. Public GitHub publishing (after reviewing what will be uploaded)
-
-Create a **new public** repository in your own GitHub account, without auto-generating a README. Inspect `git status` and verify no secrets, personal records, synthetic datasets mistaken for real experiments or private files are staged. From the project root:
-
-```bash
-git init
-git add .
-git status
-git commit -m "Implement verified churn ML system"
-git branch -M main
-git remote add origin https://github.com/YOUR_ACTUAL_USERNAME/YOUR_ACTUAL_REPOSITORY.git
-git push -u origin main
-```
-
-**The URL above is a command template, NOT a repository claim or final PDF link.** Set an actual public repo URL only after it exists. The raw IBM CSV and trained Joblib are excluded from Git; `python -m src.train` regenerates them. If you intend to ship model artifacts instead, review licensing, file provenance and trust boundaries first. Repository creation and authenticated pushing were not performed in this environment.
-
-## 11. Known limitations and integrity
-
-- Direct download was network-blocked in the authoring sandbox; the user supplied the canonical CSV and its checksum matched. IBM training and matching HTTP benchmarking were executed.
-- All 31 automated regression and IBM artifact integration tests passed on Linux 3.13.5; Windows 3.11 is *not verified*.
+- I obtained the canonical raw CSV manually and verified its SHA-256 before training. IBM training and matching HTTP benchmarking were executed.
+- All 34 automated regression and IBM artifact integration tests passed on Linux 3.13.5; Windows is *not verified*.
 - No company intervention-cost records, timestamps, prospective live traffic, protected-group audit or causal uplift measurements exist.
 - Model selection and decision-threshold tuning share the validation partition; monitor overfitting/threshold stability with prospective data.
 - Batch deployments, auth, rate limiting, TLS, production concurrency scaling, storage infrastructure and durable metric aggregation are not implemented in this local academic demo.
@@ -193,12 +169,20 @@ git push -u origin main
 
 **Third-party credit:** IBM example data repository; NumPy, Pandas, Scikit-learn, SciPy, FastAPI, Pydantic, Joblib, HTTPX, Pytest, Matplotlib and ReportLab. See the applicable projects' licenses for their full terms.
 
-## 12. Enhanced validation and operational evidence
+## 11. Enhanced validation and operational evidence
 
 The original frozen IBM model and test metrics are unchanged. Run `python -m scripts.extended_evaluation` after training to reproduce training-only category EDA and validation-only Recall@Precision, Brier score/reliability, AP bootstrap interval, permutation importance and hypothetical cost sensitivity. These diagnostics do not alter the model or threshold. Model checksum and split ID digests are checked before analysis.
 
-While the API is running, execute `python -m serving.load_benchmark --url http://127.0.0.1:8000/predict`. Four closed-loop client configurations (1/5/10/20, 200 measured requests each, 12 warm-ups each) plus 120 repeated robustness requests are recorded in `reports/metrics/load_benchmark.json` and `load_benchmark_raw.csv`. Identical request payloads do not establish realistic capacity; throughput includes client setup. Request middleware emits JSON route, method, status, request ID and latency without payloads. This is local logging, not deployed observability. Use `python -m pytest -q --junitxml=reports/metrics/pytest_results.xml` to recreate test evidence. The CI workflow is configured for Python 3.13; remote execution must be checked after publication. Do not claim it has passed until verified.
+While the API is running, execute `python -m serving.load_benchmark --url http://127.0.0.1:8000/predict`. Four closed-loop client configurations (1/5/10/20, 200 measured requests each, 12 warm-ups each) plus 120 repeated robustness requests are recorded in `reports/metrics/load_benchmark.json` and `load_benchmark_raw.csv`. Identical request payloads do not establish realistic capacity; throughput includes client setup. Request middleware emits JSON route, method, status, request ID and latency without payloads. This is local logging, not deployed observability. Use `python -m pytest -q --junitxml=reports/metrics/pytest_results.xml` to recreate test evidence. The earlier enhanced commit `b473b46` passed [GitHub Actions run 47511523426](https://github.com/abhi-110065/customer-churn-ml-system/actions/runs/47511523426). The current revision adds further tests and a train-only challenger study; its CI result is separate.
 
 **Rollback:** retain a versioned, trusted prior artifact directory; suspend promotion on sustained errors or latency degradation, restore the previous pipeline/metadata/schema/reference bundle atomically, restart, verify `/health` and compare a known smoke payload. Do not load untrusted serialized files. Revalidate score-time feature availability and calibration before production use.
 
-When regenerating recorded results, run the sequential and concurrent benchmarks against the newly generated artifact and regenerate `python -m scripts.extended_evaluation`; do not mix artifact versions. `python -m scripts.build_report` regenerates the public draft; the personal final report is generated locally with `--final` and student details. The public repository intentionally excludes the personal final PDF and student ID.
+When regenerating recorded results, run the sequential and concurrent benchmarks against the newly generated artifact and regenerate `python -m scripts.extended_evaluation`; do not mix artifact versions. `python -m scripts.build_report` regenerates the public technical report. The public repository intentionally excludes the personal final PDF and student ID.
+
+### Model selection, calibration and load interpretation
+
+The original LR and RF both achieved validation cost 472; the forest won on AP (0.62860 vs 0.62411), a small and not necessarily meaningful advantage. The original tested forest remains frozen. A post-freeze 3-fold stratified grid search on training only compared LR C={0.1,1,10} and RF depth={6,12}, min leaf={4,12}, scored by AP. Selected CV means (SD): LR 0.65870 (0.02072), RF 0.66242 (0.02017). Sigmoid calibration fitted via training-only CV improved validation Brier scores to 0.14095 (LR) and 0.13821 (RF); thresholds reselected on validation were 0.15 and 0.17 respectively, both costing 475. Prefer LR as the simpler challenger under this tie; neither challenger is promoted or evaluated on the already-used test set. Details: `reports/metrics/reviewer_diagnostics.json`. The numeric training EDA is in `reports/figures/numeric_eda.png`.
+
+IBM was chosen for its small, publicly accessible, checksum-pinned tabular sample; a dated event-history dataset such as KKBox would support a better temporal design but require a different data pipeline. Temporal validation is an explicit deployment requirement.
+
+Throughput decreases at higher concurrency despite zero HTTP failures. A plausible explanation is that synchronous FastAPI scoring runs in a thread pool on one Uvicorn worker, competing for Python execution, pandas/scikit-learn preprocessing, CPU and scheduling; client setup also contributes. No CPU profile or multi-worker scaling result is claimed.

@@ -14,7 +14,7 @@ def audit():
     b=json.loads(Path('reports/metrics/benchmark_summary.json').read_text())
     split=json.loads(Path('reports/metrics/split_manifest.json').read_text())
     tests=parse_tests(Path('reports/metrics/pytest_results.xml'))
-    pdf=Path('reports/MLME_Technical_Report_DRAFT.pdf')
+    pdf=Path('reports/MLME_Technical_Report.pdf')
     req=Path('requirements.txt').read_text().splitlines()
     report_text=''.join(page.extract_text() or '' for page in PdfReader(pdf).pages)
     checks={
@@ -43,6 +43,10 @@ def audit():
           'stress_contract_complete':all(z['matching_status']==z['requests'] for z in l['stress']),
           'no_skipped_tests':tests['skipped']==0,
         })
+    challenger=Path('reports/metrics/reviewer_diagnostics.json')
+    if challenger.exists():
+        x=json.loads(challenger.read_text())
+        checks.update({'challenger_matches_frozen_model':x['model_sha256']==m['model_sha256'], 'challenger_train_validation_scope':x['train_rows']==split['train']['rows'] and x['validation_rows']==split['val']['rows'] and x['cv_folds']==3 and 'no test scoring' in x['scope'], 'challenger_cost_and_calibration_measured':all(0<=v['cv_ap_mean']<=1 and 0<=v['cv_ap_sd'] and 0<=v['calibrated_validation_brier']<=1 and 0<=v['calibrated_validation_best']['threshold']<=1 for v in x['candidates'].values()), 'numeric_eda_and_deployable_artifact_present':Path('reports/figures/numeric_eda.png').exists() and Path('artifacts/pipeline.joblib').exists()})
     result={'checks':checks,'passed':sum(checks.values()),'total':len(checks),
            'all_technical_checks_passed':all(checks.values()),
            'submission_note':'Local technical checks only. Verify remote publication of the updated files, personal identity and final PDF links separately.',

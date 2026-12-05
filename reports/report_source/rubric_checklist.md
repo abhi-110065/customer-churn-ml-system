@@ -1,11 +1,11 @@
-# Enhanced rubric evidence matrix
+# Rubric evidence matrix
 
-All five criteria have evidence at Level 4; no grade is guaranteed. No test-set tuning or retraining was performed during the enhancement. The original IBM model checksum and test metrics are retained.
+The original IBM fitted model, threshold and held-out evaluation remain fixed. New CV and calibration experiments are train/validation-only challenger studies. All scores and costs are illustrative, not company financial data.
 
 | Criterion | Evidence | Remaining limitation |
 |---|---|---|
-| Problem/data | `src/data_pipeline.py`, `data_audit.json`, `split_manifest.json`, `docs/feature_rationale.md`, training category EDA in `extended_evaluation.json` | Cross-sectional sample has no prospective timestamps; fairness review needed. |
-| Model | `evaluation.json`, `extended_evaluation.json`, reliability/importance/cost figures, `tests/test_enhancements.py` | Validation diagnostics are exploratory; calibration and cost assumptions require prospective validation. |
-| Serving | `serving/app.py`, `schemas.py`, architecture, request logging tests and README rollback | No auth/TLS or production monitoring deployment. |
-| Operations | `benchmark_summary.json`, `load_benchmark.json`, raw CSVs, `drift_synthetic_experiment.json`, 31 tests | Local repeated payloads, no resource profiling or live SLO; CI remote run not yet verified. |
-| Documentation | pinned requirements, README, report generator, public draft, source, CI configuration | Verify enhanced public commit and personal final PDF links before submission. |
+| Problem/data | `src/data_pipeline.py`, `data_audit.json`, `split_manifest.json`, `docs/feature_rationale.md`, training class density and category EDA | Cross-sectional data; future-cycle performance requires a dated prospective split. |
+| Model | `evaluation.json`, `extended_evaluation.json`, `reviewer_diagnostics.json`, PR, confusion, reliability, importance and cost figures | Calibrated challengers not promoted; need a new prospective test. Original score is uncalibrated. |
+| Serving | `artifacts/pipeline.joblib`, SHA-256 in metadata, FastAPI, schemas, component diagram, fallback and request tracing tests | Local prototype; no production auth/TLS or distributed artifact storage. |
+| Operations | sequential and concurrent benchmark JSON/raw CSV, drift experiment, 34 tests, numeric retraining investigation thresholds, fallback and rollback | Hypothesized contention not resource-profiled; no live workload/SLO or multi-worker scaling study. |
+| Documentation | pinned dependencies, README, technical PDF/source, successful earlier CI run 47511523426, updated workflow | New revision CI independently verified only after publication. Personal PDF and ID excluded from Git. |

@@ -13,7 +13,10 @@ htmlcov/
 data/raw/*.csv
 !data/raw/.gitkeep
 artifacts/*.joblib
+!artifacts/pipeline.joblib
 artifacts/*_local*
 
 # Final personal submission documents must not be published accidentally.
 reports/MLME_Assignment_*.pdf
+artifacts/demo_local/
+reports/demo_local/

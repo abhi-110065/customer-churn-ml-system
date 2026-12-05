@@ -22,8 +22,18 @@ if not LOGGER.handlers:
     LOGGER.addHandler(handler)
 
 
-def create_app(model_dir: str|Path|None=None):
+def create_app(model_dir: str|Path|None=None, *, fallback_prior:float|None=None):
     artifact_dir=Path(model_dir or os.getenv('MODEL_DIR','artifacts'))
+    if fallback_prior is None and os.getenv('FALLBACK_PRIOR'):
+        fallback_prior=float(os.environ['FALLBACK_PRIOR'])
+    if fallback_prior is not None and not (math.isfinite(fallback_prior) and 0<=fallback_prior<=1):
+        raise ValueError('FALLBACK_PRIOR must be a finite value in [0,1]')
+
+    def degraded(reason):
+        if fallback_prior is None:
+            raise HTTPException(503,detail=reason)
+        LOGGER.warning(json.dumps({'event':'fallback','reason':reason,'score_type':'configured_training_prior'}))
+        return PredictionResponse(risk_score=fallback_prior,churn_prediction=None,threshold=None,model_version='fallback-prior-v1',fallback=True,score_type='configured_training_prior')
 
     @asynccontextmanager
     async def lifespan(app:FastAPI):
@@ -49,7 +59,7 @@ def create_app(model_dir: str|Path|None=None):
         yield
         app.state.runtime=None
 
-    app=FastAPI(title='Telco Customer Churn - MLME',version='1.0.0',lifespan=lifespan)
+    app=FastAPI(title='Telco Customer Churn - MLME',version='1.1.0',lifespan=lifespan)
 
     @app.middleware('http')
     async def trace_request(request, call_next):
@@ -77,7 +87,7 @@ def create_app(model_dir: str|Path|None=None):
     def predict(customer:CustomerFeatures):
         runtime=app.state.runtime
         if runtime is None:
-            raise HTTPException(503,detail='model_unavailable')
+            return degraded('model_unavailable')
         try:
             values=customer.model_dump()
             frame=pd.DataFrame([[values[k] for k in FEATURES]],columns=FEATURES)
@@ -85,10 +95,10 @@ def create_app(model_dir: str|Path|None=None):
             if not math.isfinite(probability) or not 0<=probability<=1:
                 raise ValueError('model produced invalid probability')
         except Exception:
-            LOGGER.exception('Inference failure; request rejected without false prediction')
-            raise HTTPException(503,detail='model_scoring_failed') from None
+            LOGGER.exception('Inference failure; fail closed or explicitly degraded response')
+            return degraded('model_scoring_failed')
         threshold=float(runtime['metadata']['decision_threshold'])
-        return PredictionResponse(churn_probability=probability,
+        return PredictionResponse(risk_score=probability,
                 churn_prediction=bool(probability>=threshold),
                 threshold=threshold, model_version=runtime['metadata']['model_version'])
 

@@ -1,0 +1,107 @@
+{
+  "scope": "Post-freeze challenger experiment: training-only 3-fold AP grid search and sigmoid calibration; validation-only threshold and metrics; no test scoring; no promotion",
+  "model_sha256": "6540a2b15bce7a6df91d99fc876736704096dd8d1258d414695fb12b6c3e296d",
+  "train_rows": 4929,
+  "validation_rows": 1057,
+  "cv_folds": 3,
+  "candidates": {
+    "logistic_regression": {
+      "best_parameters": {
+        "classifier__C": 1
+      },
+      "cv_ap_mean": 0.6587048724877801,
+      "cv_ap_sd": 0.02071856531480093,
+      "grid_results": [
+        {
+          "params": {
+            "classifier__C": 0.1
+          },
+          "mean_ap": 0.6583896591979822,
+          "sd_ap": 0.019103300028968033
+        },
+        {
+          "params": {
+            "classifier__C": 1
+          },
+          "mean_ap": 0.6587048724877801,
+          "sd_ap": 0.02071856531480093
+        },
+        {
+          "params": {
+            "classifier__C": 10
+          },
+          "mean_ap": 0.6582755145134448,
+          "sd_ap": 0.02104885215818075
+        }
+      ],
+      "uncalibrated_validation_ap": 0.6241136833617953,
+      "uncalibrated_validation_brier": 0.169732339327939,
+      "uncalibrated_validation_best": {
+        "threshold": 0.33,
+        "total_cost_units": 472.0
+      },
+      "calibrated_validation_ap": 0.6241136833617953,
+      "calibrated_validation_brier": 0.14095095061886406,
+      "calibrated_validation_best": {
+        "threshold": 0.15,
+        "total_cost_units": 475.0
+      }
+    },
+    "random_forest": {
+      "best_parameters": {
+        "classifier__max_depth": 12,
+        "classifier__min_samples_leaf": 12
+      },
+      "cv_ap_mean": 0.662416290039752,
+      "cv_ap_sd": 0.020166798514720547,
+      "grid_results": [
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__min_samples_leaf": 4
+          },
+          "mean_ap": 0.6600941848986005,
+          "sd_ap": 0.018739433238149552
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__min_samples_leaf": 12
+          },
+          "mean_ap": 0.6581072870326037,
+          "sd_ap": 0.019848850201415007
+        },
+        {
+          "params": {
+            "classifier__max_depth": 12,
+            "classifier__min_samples_leaf": 4
+          },
+          "mean_ap": 0.6569470306288613,
+          "sd_ap": 0.01810945035135326
+        },
+        {
+          "params": {
+            "classifier__max_depth": 12,
+            "classifier__min_samples_leaf": 12
+          },
+          "mean_ap": 0.662416290039752,
+          "sd_ap": 0.020166798514720547
+        }
+      ],
+      "uncalibrated_validation_ap": 0.6337182280819889,
+      "uncalibrated_validation_brier": 0.15858651696213957,
+      "uncalibrated_validation_best": {
+        "threshold": 0.38,
+        "total_cost_units": 479.0
+      },
+      "calibrated_validation_ap": 0.6337182280819889,
+      "calibrated_validation_brier": 0.1382065966797489,
+      "calibrated_validation_best": {
+        "threshold": 0.17,
+        "total_cost_units": 475.0
+      }
+    }
+  },
+  "validation_cost_preferred_challenger": "logistic_regression",
+  "promotion": "Not promoted: fresh prospective test required. Original test evidence remains fixed."
+}

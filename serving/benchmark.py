@@ -30,7 +30,7 @@ def benchmark(url:str, n:int=120, warmup:int=10, out:Path=Path('reports/metrics'
                 r=client.post(url,json=payload or EXAMPLE)
                 status=r.status_code
                 body=r.json() if status==200 else {}
-                successful=(status==200 and 'churn_probability' in body and 'model_version' in body)
+                successful=(status==200 and 'risk_score' in body and 'model_version' in body and not body.get('fallback',False))
                 if successful: versions.add(body['model_version'])
             except Exception as exc:
                 status='exception:'+type(exc).__name__
