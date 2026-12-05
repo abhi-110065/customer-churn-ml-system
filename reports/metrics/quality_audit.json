@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "artifact_sha256_matches_metadata": true,
+    "model_in_evaluation_matches_deployed": true,
+    "benchmarked_model_version_matches_deployed": true,
+    "at_least_100_live_HTTP_requests": true,
+    "no_failed_benchmark_requests": true,
+    "latency_quantiles_ordered": true,
+    "pytest_pass": true,
+    "split_counts_match_meta": true,
+    "dependencies_are_pinned": true,
+    "pdf_has_six_to_ten_pages": true,
+    "pdf_has_no_false_IBM_metrics_claim": true,
+    "sample_source_checksum_recognized": true,
+    "required_tech_files_present": true
+  },
+  "passed": 13,
+  "total": 13,
+  "all_technical_checks_passed": true,
+  "submission_ready": false,
+  "blockers": [
+    "Public GitHub repository not created/published",
+    "Student name and ID missing",
+    "Public GitHub link missing from title and Section 6"
+  ],
+  "score": {
+    "criterion_1": 3.6,
+    "criterion_2": 3.5,
+    "criterion_3": 3.5,
+    "criterion_4": 3.5,
+    "criterion_5": 1.0,
+    "total_provisional_out_of_20": 15.1,
+    "explanation": "Conservative readiness estimate; public repository and identity still missing. Not an instructor grade."
+  },
+  "actual_test_count": 28,
+  "benchmarked_request_count": 120,
+  "data_source": "IBM Telco Customer Churn"
+}

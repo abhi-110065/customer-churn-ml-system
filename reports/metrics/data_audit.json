@@ -1,0 +1,61 @@
+{
+  "rows": 7043,
+  "columns_in_raw": 21,
+  "feature_count": 19,
+  "positive_count": 1869,
+  "negative_count": 5174,
+  "positive_prevalence": 0.2653698707936959,
+  "customer_id_duplicates": 0,
+  "exact_duplicate_rows": 0,
+  "missing_by_feature": {
+    "SeniorCitizen": 0,
+    "tenure": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 11,
+    "gender": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "PhoneService": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaperlessBilling": 0,
+    "PaymentMethod": 0
+  },
+  "numeric_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "removed_from_training": [
+    "customerID",
+    "Churn"
+  ],
+  "dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "time_feature_available": false,
+  "leakage_note": "customerID and target excluded; feature preprocessing fit only on training fold; no timestamp is present; cross-sectional evaluation cannot establish future churn forecasting performance"
+}

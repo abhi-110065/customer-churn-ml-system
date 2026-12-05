@@ -1,0 +1,251 @@
+customerID,SeniorCitizen,tenure,MonthlyCharges,TotalCharges,gender,Partner,Dependents,PhoneService,MultipleLines,InternetService,OnlineSecurity,OnlineBackup,DeviceProtection,TechSupport,StreamingTV,StreamingMovies,Contract,PaperlessBilling,PaymentMethod,Churn
+DEMO-00000000,0,0,103.42, ,Male,Yes,No,No,No,DSL,Yes,Yes,No,Yes,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000001,0,0,41.0,,Male,No,Yes,No,No,DSL,No internet service,No,No,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000002,0,0,94.51,,Male,Yes,Yes,No,Yes,Fiber optic,Yes,No,No internet service,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),Yes
+DEMO-00000003,0,0,32.78, ,Male,Yes,No,Yes,No,DSL,Yes,No internet service,Yes,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000004,0,0,99.92,6421.52,Female,Yes,No,Yes,Yes,Fiber optic,No internet service,Yes,No,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000005,0,0,47.52,355.73,Male,Yes,No,Yes,No phone service,DSL,No,No,No,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000006,1,0,83.2,6004.9,Male,Yes,No,No,No,Fiber optic,No internet service,No,No,No internet service,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000007,0,0,43.72,2717.51,Female,Yes,Yes,No,No phone service,Fiber optic,No,Yes,No,No,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000008,0,0,58.45,1422.43,Male,Yes,No,No,No,Fiber optic,No internet service,No,Yes,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,Yes
+DEMO-00000009,1,0,99.16,508.75,Male,Yes,Yes,Yes,No,No,Yes,No,No internet service,Yes,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000010,0,0,75.0,2179.34,Female,No,Yes,No,No,DSL,No internet service,Yes,No,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000011,0,0,29.72,2030.45,Male,No,Yes,Yes,No,Fiber optic,No internet service,Yes,No internet service,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000012,1,0,54.22,1747.0,Female,Yes,No,No,Yes,No,No internet service,No,Yes,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000013,1,0,40.35,2308.79,Female,Yes,Yes,Yes,No phone service,Fiber optic,No,No internet service,No,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000014,0,0,39.85,1120.78,Female,Yes,No,Yes,No phone service,Fiber optic,No,No internet service,Yes,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000015,0,0,100.47,4649.38,Male,Yes,No,Yes,Yes,Fiber optic,No internet service,No,No internet service,No internet service,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000016,0,0,33.05,871.59,Female,Yes,Yes,Yes,No phone service,No,No,No,Yes,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000017,0,0,80.17,427.49,Male,Yes,Yes,Yes,No phone service,DSL,No,No internet service,No,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000018,0,0,49.16,1883.33,Male,Yes,Yes,Yes,No,DSL,Yes,Yes,No,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000019,1,0,51.56,2182.37,Female,Yes,Yes,Yes,No,DSL,No internet service,No internet service,No,No internet service,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000020,0,0,112.93,3855.32,Female,Yes,No,Yes,No,No,No,Yes,No,No internet service,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000021,0,0,92.63,2048.22,Male,No,No,No,No,Fiber optic,Yes,No internet service,No internet service,No internet service,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000022,0,0,102.98,6709.47,Male,Yes,Yes,Yes,No,No,Yes,Yes,No,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000023,0,0,86.35,445.96,Female,Yes,Yes,No,Yes,Fiber optic,No,Yes,No,Yes,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000024,1,0,38.69,2710.14,Female,Yes,No,No,No phone service,No,Yes,No internet service,Yes,No internet service,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000025,1,0,110.05,3439.81,Female,No,No,No,No phone service,DSL,Yes,Yes,No,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000026,0,0,24.91,1133.93,Male,Yes,Yes,Yes,No,No,No internet service,No internet service,Yes,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000027,0,0,107.03,2693.79,Female,Yes,No,Yes,Yes,No,Yes,No internet service,No,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000028,0,0,82.55,3244.64,Male,Yes,Yes,Yes,Yes,Fiber optic,Yes,No internet service,Yes,No internet service,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000029,0,0,51.73,2897.26,Male,No,No,Yes,No,Fiber optic,No,No,No,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000030,0,0,44.27,1688.84,Female,No,No,No,No,DSL,No,No,No,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000031,0,0,88.55,3453.68,Male,No,No,No,No,Fiber optic,Yes,No,No,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000032,0,0,74.81,2769.92,Male,Yes,No,Yes,Yes,No,No,No,No internet service,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000033,0,0,87.9,4775.16,Female,No,Yes,No,No,Fiber optic,No internet service,Yes,No internet service,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000034,0,0,34.82,282.46,Female,No,Yes,No,Yes,Fiber optic,No internet service,Yes,No internet service,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000035,1,0,52.27,209.52,Female,No,No,Yes,No phone service,No,Yes,No internet service,No internet service,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000036,0,0,31.55,1196.78,Male,No,No,No,No phone service,DSL,No internet service,Yes,Yes,No,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000037,0,0,22.28,478.39,Male,No,No,No,No,Fiber optic,No,Yes,No internet service,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000038,0,0,82.8,3502.58,Male,Yes,Yes,No,Yes,Fiber optic,Yes,No,No,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000039,0,0,88.83,4711.83,Male,No,No,Yes,No,DSL,No,No internet service,Yes,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000040,0,0,85.17,5125.17,Female,No,Yes,No,Yes,DSL,Yes,No internet service,Yes,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000041,1,0,51.03,2504.17,Female,Yes,Yes,No,Yes,No,Yes,Yes,No,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000042,0,0,72.15,1803.75,Female,Yes,No,Yes,Yes,Fiber optic,Yes,No internet service,Yes,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000043,1,0,88.66,4881.72,Female,No,No,Yes,Yes,No,Yes,No internet service,No,No internet service,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000044,0,0,54.86,3865.64,Female,Yes,No,No,No phone service,DSL,No,No,No,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000045,0,0,72.58,4355.5,Female,Yes,No,No,No phone service,No,Yes,Yes,No internet service,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000046,0,0,44.36,286.24,Male,Yes,No,No,No phone service,DSL,No,Yes,No internet service,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000047,0,0,65.53,1188.2,Male,Yes,Yes,No,No,Fiber optic,No,Yes,Yes,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000048,0,0,26.22,1869.15,Female,No,Yes,No,Yes,No,No internet service,No,No,No,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000049,0,0,65.41,1260.46,Female,No,No,No,Yes,DSL,Yes,No,No,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000050,0,0,45.5,1928.85,Female,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000051,0,0,79.04,4669.75,Female,No,Yes,No,No,DSL,No,Yes,No internet service,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000052,0,0,65.04,93.12,Male,Yes,Yes,Yes,No,DSL,No internet service,Yes,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000053,1,0,44.24,2086.99,Male,Yes,No,No,No,No,Yes,No internet service,No internet service,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000054,0,0,65.59,2033.59,Male,No,No,Yes,No phone service,Fiber optic,No,No internet service,No internet service,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000055,0,0,38.81,2270.98,Female,No,No,Yes,No,DSL,No internet service,No,No,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000056,0,0,39.7,458.87,Female,No,No,Yes,No phone service,No,No internet service,No internet service,Yes,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000057,0,0,88.0,5989.83,Male,No,Yes,No,No,No,No,No,No,No internet service,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000058,0,0,69.63,2373.5,Male,No,Yes,No,No phone service,No,No,Yes,No,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000059,1,0,105.3,5910.42,Male,No,No,No,No,Fiber optic,No internet service,No,Yes,No internet service,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000060,1,0,36.54,1376.13,Male,Yes,Yes,Yes,No,No,No,No internet service,Yes,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000061,0,0,52.18,3657.29,Female,Yes,No,Yes,Yes,DSL,Yes,No internet service,No internet service,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000062,1,0,28.91,1998.81,Male,No,Yes,Yes,No phone service,Fiber optic,Yes,No,Yes,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000063,0,0,114.76,2554.45,Female,Yes,Yes,Yes,No,Fiber optic,No,No internet service,No,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000064,0,0,69.41,4244.51,Male,No,Yes,No,No phone service,DSL,Yes,No internet service,No,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000065,0,0,21.2,639.91,Female,No,Yes,Yes,Yes,No,No internet service,No internet service,No internet service,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),Yes
+DEMO-00000066,1,0,94.02,1059.93,Male,No,No,No,Yes,Fiber optic,No,Yes,No internet service,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000067,0,0,69.49,2802.26,Male,Yes,No,Yes,No,DSL,No,No internet service,No internet service,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000068,0,0,26.45,1119.96,Female,No,No,Yes,No phone service,No,Yes,No,Yes,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000069,0,0,31.88,1636.25,Female,Yes,No,No,No phone service,DSL,Yes,No internet service,No,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000070,0,0,91.19,3648.72,Male,Yes,Yes,No,No phone service,DSL,No internet service,No internet service,Yes,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000071,0,0,37.9,1986.95,Male,No,No,No,Yes,Fiber optic,No internet service,No internet service,No internet service,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000072,0,0,48.77,1491.73,Male,No,No,Yes,No phone service,No,Yes,No,No,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000073,0,0,95.68,4035.08,Female,Yes,No,No,No,Fiber optic,No,No,No,No,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000074,1,0,23.75,1028.94,Male,Yes,Yes,Yes,No phone service,DSL,No internet service,Yes,No,Yes,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000075,1,0,83.41,1425.18,Male,No,Yes,No,No phone service,Fiber optic,No,No,No,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000076,0,0,92.61,2316.92,Male,No,No,Yes,Yes,No,No internet service,No internet service,Yes,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000077,0,0,81.29,2621.31,Male,Yes,Yes,No,No phone service,Fiber optic,No internet service,No,Yes,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000078,0,0,89.32,290.32,Female,Yes,No,No,No phone service,No,Yes,No,No internet service,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000079,1,0,77.67,2412.13,Female,Yes,Yes,No,Yes,No,No,No,No,No,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000080,0,0,55.02,995.59,Male,No,No,No,No,DSL,No internet service,No,Yes,Yes,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),Yes
+DEMO-00000081,1,0,112.33,7991.8,Male,No,No,No,Yes,Fiber optic,No,No,No,No,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000082,0,0,86.15,2677.43,Female,Yes,Yes,No,No phone service,Fiber optic,Yes,Yes,No internet service,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Mailed check,Yes
+DEMO-00000083,0,0,69.86,1683.75,Male,Yes,Yes,No,Yes,Fiber optic,No internet service,Yes,No internet service,No,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,Yes
+DEMO-00000084,0,0,37.97,886.51,Male,No,No,Yes,Yes,No,No,Yes,No internet service,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000085,0,0,55.59,2787.48,Female,No,No,Yes,Yes,Fiber optic,Yes,No internet service,No,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000086,0,0,49.77,2500.6,Female,Yes,Yes,Yes,Yes,DSL,No internet service,Yes,No,No internet service,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000087,0,0,92.53,4372.27,Male,Yes,No,No,No phone service,No,No internet service,No internet service,No internet service,No,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000088,0,0,59.97,2103.85,Female,Yes,No,No,No phone service,Fiber optic,Yes,Yes,No,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000089,0,0,86.25,370.26,Female,No,No,No,No phone service,DSL,No internet service,Yes,Yes,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),Yes
+DEMO-00000090,0,0,102.23,821.41,Male,No,No,Yes,No,Fiber optic,No internet service,Yes,No,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000091,0,0,78.89,4584.08,Female,Yes,No,No,Yes,No,No internet service,No internet service,No,No internet service,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000092,1,0,25.68,1665.36,Female,No,No,No,Yes,Fiber optic,No internet service,No internet service,No,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000093,0,0,70.49,1645.16,Male,No,Yes,No,Yes,DSL,No,Yes,Yes,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000094,0,0,107.32,3760.66,Female,No,Yes,Yes,Yes,Fiber optic,No,Yes,No,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000095,1,0,94.31,2764.59,Female,Yes,No,Yes,No phone service,Fiber optic,Yes,No,Yes,No,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000096,0,0,108.11,6813.63,Female,Yes,No,No,No,No,No,No,No internet service,Yes,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000097,0,0,58.74,1178.03,Male,No,No,Yes,No phone service,DSL,No internet service,No,No,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000098,0,0,44.62,320.5,Male,No,No,Yes,No,Fiber optic,Yes,Yes,No,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000099,0,0,56.06,3270.9,Male,No,Yes,No,No,No,No,No internet service,No internet service,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000100,0,0,29.63,2069.62,Female,Yes,No,Yes,Yes,Fiber optic,No internet service,No internet service,Yes,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000101,0,0,115.77,6844.57,Female,Yes,Yes,No,Yes,Fiber optic,No internet service,No,No internet service,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000102,0,0,82.74,2986.61,Female,No,No,No,Yes,DSL,No internet service,No internet service,No,No,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),Yes
+DEMO-00000103,0,0,33.57,606.27,Male,No,Yes,Yes,Yes,No,No internet service,Yes,Yes,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000104,0,0,29.81,1623.28,Female,Yes,No,No,Yes,DSL,No,No internet service,No internet service,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,Yes
+DEMO-00000105,0,0,28.08,1906.0,Female,No,Yes,No,No phone service,No,No internet service,Yes,No,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000106,0,0,68.0,226.98,Male,No,Yes,No,No phone service,DSL,No internet service,Yes,Yes,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000107,0,0,58.41,4055.2,Female,No,No,Yes,No phone service,DSL,Yes,No,No,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000108,0,0,38.03,861.14,Female,Yes,No,Yes,Yes,Fiber optic,No,Yes,No internet service,No,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000109,0,0,92.26,746.74,Male,Yes,Yes,No,No,DSL,Yes,No internet service,Yes,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000110,0,0,52.34,894.82,Female,Yes,No,No,No phone service,DSL,No internet service,No internet service,No internet service,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000111,1,0,118.38,4144.12,Female,Yes,No,Yes,Yes,No,No internet service,No internet service,Yes,No,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000112,0,0,36.06,365.26,Female,No,No,Yes,Yes,DSL,Yes,Yes,No internet service,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000113,0,0,97.8,4329.39,Female,No,No,No,Yes,No,No,Yes,No,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000114,0,0,38.31,1315.96,Female,No,Yes,No,No phone service,Fiber optic,No internet service,Yes,No internet service,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000115,0,0,38.34,1314.08,Female,Yes,Yes,No,Yes,Fiber optic,Yes,No internet service,Yes,No internet service,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,Yes
+DEMO-00000116,0,0,47.75,1243.09,Male,Yes,Yes,Yes,Yes,DSL,No,Yes,No internet service,No,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000117,0,0,65.21,4253.54,Male,Yes,No,No,No phone service,DSL,No internet service,No internet service,No internet service,Yes,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000118,0,0,117.87,6602.53,Male,Yes,No,No,Yes,Fiber optic,No internet service,No,No,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000119,0,0,30.33,453.44,Female,No,No,Yes,No,DSL,No internet service,No,No internet service,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000120,0,0,97.94,999.34,Female,No,Yes,No,No phone service,Fiber optic,No internet service,No internet service,No,No internet service,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000121,0,0,25.28,265.6,Male,Yes,No,No,Yes,Fiber optic,No internet service,Yes,Yes,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000122,1,0,74.59,465.6,Female,Yes,No,No,Yes,No,Yes,No,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000123,0,0,75.96,4406.87,Female,Yes,Yes,Yes,Yes,Fiber optic,Yes,Yes,Yes,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000124,0,0,51.04,2871.87,Male,No,No,No,No,Fiber optic,No internet service,No,Yes,No,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000125,0,0,67.42,4049.14,Male,Yes,Yes,Yes,Yes,DSL,No,No,Yes,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000126,0,0,43.11,306.86,Male,Yes,No,Yes,No phone service,No,No internet service,Yes,No,No,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,Yes
+DEMO-00000127,0,0,116.54,7133.63,Female,No,Yes,Yes,Yes,DSL,No internet service,No internet service,Yes,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000128,1,0,83.84,1687.59,Female,Yes,Yes,Yes,No,No,No internet service,No,Yes,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000129,0,0,94.1,1708.13,Male,Yes,Yes,Yes,No phone service,No,No internet service,Yes,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000130,0,0,24.58,391.8,Female,No,Yes,No,No,Fiber optic,Yes,No internet service,Yes,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000131,0,0,49.14,1335.26,Female,No,Yes,No,No,No,Yes,Yes,No,No,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000132,0,0,59.74,2640.87,Male,Yes,Yes,No,Yes,DSL,Yes,Yes,No internet service,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000133,0,0,73.05,5121.83,Female,Yes,Yes,Yes,No,DSL,No internet service,Yes,Yes,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000134,0,0,35.54,258.25,Male,Yes,No,No,Yes,DSL,Yes,No internet service,Yes,No internet service,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000135,0,0,42.7,1068.57,Female,Yes,Yes,No,No phone service,Fiber optic,No internet service,No internet service,No,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000136,0,0,81.9,902.63,Male,Yes,Yes,Yes,No phone service,Fiber optic,No internet service,Yes,No,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000137,1,0,38.09,1079.73,Male,Yes,Yes,No,Yes,DSL,No,No,Yes,No internet service,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,Yes
+DEMO-00000138,0,0,94.29,5298.93,Male,No,Yes,Yes,Yes,No,Yes,No,No,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000139,0,0,44.56,1409.61,Male,No,Yes,Yes,Yes,DSL,No,No internet service,Yes,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000140,0,0,70.14,2264.48,Female,No,Yes,No,No,DSL,No internet service,No internet service,No internet service,No,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,Yes
+DEMO-00000141,0,0,61.15,2088.76,Male,No,Yes,Yes,No phone service,No,No internet service,Yes,Yes,No internet service,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000142,0,0,67.96,1858.44,Male,Yes,No,Yes,No,Fiber optic,No internet service,No,Yes,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000143,0,0,48.89,2698.0,Male,Yes,Yes,No,No,DSL,No,No,No,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000144,0,0,66.51,870.15,Male,No,Yes,Yes,No,Fiber optic,No,Yes,Yes,No,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000145,0,0,42.18,2029.48,Female,No,Yes,No,No,No,Yes,No internet service,Yes,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000146,1,0,52.73,173.93,Male,Yes,No,Yes,No,No,Yes,No,No,No,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,Yes
+DEMO-00000147,0,0,51.94,364.7,Female,Yes,No,Yes,Yes,DSL,Yes,No internet service,No internet service,Yes,No,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000148,0,0,42.58,2060.67,Male,Yes,Yes,Yes,No,DSL,No internet service,Yes,Yes,No internet service,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,Yes
+DEMO-00000149,1,0,46.57,3081.14,Male,No,Yes,Yes,No,No,Yes,No,No,No,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000150,0,0,69.93,2466.8,Male,No,Yes,Yes,No phone service,DSL,No,Yes,No,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000151,0,0,92.59,1320.22,Male,No,Yes,No,No,Fiber optic,No internet service,No,Yes,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000152,0,0,81.63,3288.7,Male,Yes,No,Yes,No phone service,No,Yes,No internet service,No internet service,Yes,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000153,1,0,50.84,514.1,Male,Yes,Yes,No,No phone service,No,No,No internet service,Yes,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000154,0,0,119.12,6677.88,Female,No,No,Yes,No,No,No,Yes,No internet service,No,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000155,0,0,86.29,1646.6,Male,Yes,Yes,No,No,No,No,No,No,Yes,No,No,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000156,0,0,50.82,3427.01,Female,No,No,No,Yes,Fiber optic,Yes,No,No internet service,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000157,0,0,56.75,2497.07,Male,No,No,Yes,Yes,Fiber optic,No internet service,No internet service,No,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000158,0,0,25.63,1220.21,Male,Yes,No,No,No,No,No internet service,No,No,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000159,1,0,75.37,2038.14,Female,Yes,No,No,No,DSL,No internet service,No,No,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000160,0,0,49.0,3548.5,Female,No,Yes,Yes,No phone service,No,No internet service,No,Yes,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000161,0,0,110.44,7734.98,Male,Yes,Yes,No,No phone service,No,Yes,No,No,Yes,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000162,0,0,41.22,1961.49,Female,No,No,Yes,Yes,No,No internet service,No,Yes,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000163,0,0,37.49,425.41,Male,Yes,No,Yes,Yes,No,No internet service,No,No internet service,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000164,0,0,91.75,1748.43,Female,No,Yes,Yes,No,DSL,Yes,No,No internet service,No internet service,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000165,0,0,112.78,5867.47,Male,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000166,0,0,46.91,1138.17,Male,Yes,Yes,Yes,Yes,DSL,Yes,Yes,Yes,Yes,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000167,0,0,77.1,4558.95,Female,Yes,No,No,Yes,No,Yes,No,No,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),Yes
+DEMO-00000168,0,0,104.95,6410.38,Male,No,Yes,Yes,Yes,No,No internet service,Yes,No,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000169,0,0,75.82,1239.84,Male,Yes,Yes,Yes,No phone service,No,Yes,No,Yes,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000170,0,0,45.67,890.36,Male,Yes,Yes,Yes,No phone service,No,No internet service,No,No,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000171,0,0,33.47,797.67,Female,Yes,No,No,No,Fiber optic,No,No internet service,Yes,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000172,0,0,96.71,583.68,Male,No,Yes,No,Yes,DSL,No,No,No,No,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000173,0,0,111.24,7342.64,Female,No,Yes,No,Yes,No,No,Yes,No,No internet service,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000174,0,0,96.23,5592.27,Female,Yes,No,No,No phone service,DSL,No internet service,No internet service,No internet service,No internet service,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000175,0,0,108.27,4681.09,Male,Yes,Yes,Yes,No phone service,No,Yes,No,No internet service,No,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000176,0,0,91.54,5039.19,Female,No,No,Yes,No phone service,Fiber optic,Yes,No internet service,No,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000177,1,0,112.17,7078.32,Male,Yes,Yes,Yes,No,DSL,Yes,No,Yes,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000178,0,0,65.62,4136.99,Female,Yes,No,Yes,No,DSL,No,No internet service,No internet service,No internet service,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000179,0,0,95.88,3936.48,Male,Yes,Yes,Yes,No phone service,No,Yes,Yes,No internet service,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000180,0,0,79.51,1048.97,Female,No,Yes,Yes,No,DSL,Yes,No,Yes,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000181,1,0,80.36,247.22,Male,No,Yes,Yes,No,DSL,No internet service,No,No,No,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000182,0,0,94.21,1321.03,Male,No,No,No,Yes,Fiber optic,No internet service,No internet service,Yes,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000183,0,0,25.02,612.02,Male,No,Yes,No,No,DSL,No,Yes,No internet service,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000184,0,0,47.91,2684.89,Female,Yes,No,No,Yes,No,No internet service,No internet service,No,Yes,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000185,0,0,49.0,3450.03,Male,Yes,No,No,No,No,No internet service,No,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000186,1,0,91.74,6083.29,Female,No,Yes,Yes,Yes,DSL,No,No,No,No,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000187,1,0,73.01,22.6,Male,No,No,No,Yes,Fiber optic,No,No,No internet service,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,Yes
+DEMO-00000188,0,0,72.45,2758.45,Male,Yes,No,No,Yes,Fiber optic,No,No internet service,No,No internet service,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,Yes
+DEMO-00000189,0,0,55.51,3292.33,Male,No,No,No,Yes,DSL,Yes,No internet service,No,Yes,No,No,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000190,0,0,117.74,4844.69,Female,No,Yes,Yes,Yes,DSL,Yes,Yes,Yes,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000191,0,0,111.03,4801.14,Male,No,Yes,No,Yes,No,No,Yes,Yes,No internet service,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,Yes
+DEMO-00000192,0,0,74.39,14.47,Male,No,Yes,Yes,No phone service,No,No internet service,Yes,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000193,1,0,76.18,4052.9,Male,No,No,No,Yes,DSL,No internet service,No internet service,Yes,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000194,0,0,52.68,3705.88,Female,No,No,Yes,No phone service,No,Yes,Yes,No,No internet service,No,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000195,0,0,75.43,4765.61,Male,No,Yes,No,No phone service,No,No internet service,No internet service,No,No internet service,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000196,0,0,69.82,978.55,Male,Yes,Yes,No,Yes,Fiber optic,No internet service,Yes,No internet service,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,Yes
+DEMO-00000197,0,0,96.5,2327.06,Female,No,Yes,No,No phone service,No,Yes,No internet service,Yes,No internet service,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000198,1,0,119.52,5023.52,Female,No,No,No,No phone service,No,Yes,Yes,Yes,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000199,0,0,82.91,1843.63,Male,Yes,Yes,No,No phone service,No,Yes,No,No internet service,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000200,0,0,118.18,2371.9,Male,No,No,Yes,No phone service,DSL,Yes,No,No internet service,Yes,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,Yes
+DEMO-00000201,0,0,98.57,5529.3,Male,Yes,Yes,Yes,Yes,No,No,Yes,No,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000202,0,0,27.56,560.57,Male,No,Yes,Yes,No phone service,DSL,No,No,No internet service,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000203,0,0,38.1,1379.0,Female,No,Yes,No,No phone service,No,Yes,No internet service,No internet service,Yes,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,Yes
+DEMO-00000204,0,0,55.97,1256.44,Male,No,Yes,No,Yes,No,No,No internet service,No internet service,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000205,0,0,36.12,2214.83,Male,No,No,No,No phone service,No,No internet service,No,Yes,No,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000206,0,0,49.91,3422.89,Male,Yes,No,No,No phone service,DSL,No internet service,No internet service,Yes,No,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000207,0,0,29.05,1232.23,Female,No,No,Yes,No,Fiber optic,No,No,Yes,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000208,0,0,64.72,4418.86,Male,No,No,Yes,Yes,No,No,No internet service,Yes,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000209,0,0,108.57,674.08,Male,Yes,Yes,Yes,No,DSL,No,No,No internet service,No internet service,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,Yes
+DEMO-00000210,0,0,54.54,3443.53,Female,Yes,Yes,No,No phone service,No,No,Yes,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000211,0,0,40.09,424.3,Male,No,Yes,No,No,DSL,No internet service,No internet service,No internet service,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000212,0,0,110.87,3571.36,Female,Yes,No,Yes,No phone service,Fiber optic,No,Yes,No internet service,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000213,0,0,39.75,1198.57,Female,No,No,No,No phone service,No,Yes,No,No,Yes,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000214,0,0,81.16,4566.54,Male,Yes,Yes,No,No phone service,Fiber optic,No internet service,Yes,No internet service,No internet service,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000215,0,0,92.07,2770.89,Male,Yes,Yes,No,No phone service,No,No internet service,No,No,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000216,0,0,59.22,4171.81,Male,Yes,Yes,No,Yes,No,No,No internet service,No,Yes,No,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000217,0,0,82.79,4726.23,Male,Yes,No,Yes,No phone service,No,No,No,No,No internet service,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000218,0,0,90.26,2814.51,Female,No,Yes,No,Yes,No,No,No internet service,No,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000219,0,0,101.1,7206.07,Female,No,Yes,No,Yes,No,No internet service,No internet service,No,No,Yes,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000220,0,0,94.38,1229.25,Male,No,Yes,Yes,Yes,No,No,No,Yes,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,Yes
+DEMO-00000221,1,0,97.02,204.47,Female,Yes,Yes,Yes,No phone service,Fiber optic,No internet service,No,No internet service,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),Yes
+DEMO-00000222,0,0,62.93,3151.36,Male,No,Yes,Yes,No,No,No internet service,Yes,No internet service,Yes,No,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000223,0,0,84.46,4752.07,Male,No,Yes,Yes,No phone service,No,No,No,No internet service,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000224,1,0,51.57,2756.1,Female,Yes,Yes,No,Yes,No,Yes,Yes,No internet service,Yes,No,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),No
+DEMO-00000225,0,0,78.63,2441.38,Male,No,No,No,No,No,No,Yes,Yes,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000226,0,0,97.74,4608.43,Male,No,Yes,Yes,No phone service,DSL,Yes,No,Yes,No internet service,No internet service,No,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000227,0,0,31.75,1517.93,Female,No,Yes,Yes,No phone service,DSL,No internet service,Yes,No,No internet service,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000228,0,0,25.99,707.13,Female,No,Yes,Yes,Yes,No,Yes,No internet service,No internet service,No,No,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000229,0,0,39.62,1334.74,Male,No,Yes,No,Yes,Fiber optic,No internet service,Yes,No,No internet service,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000230,1,0,76.32,104.94,Female,Yes,No,No,No phone service,DSL,No internet service,No,No internet service,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Bank transfer (automatic),Yes
+DEMO-00000231,0,0,82.5,4311.89,Male,Yes,Yes,No,Yes,DSL,No internet service,No internet service,No internet service,No internet service,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000232,0,0,93.03,2799.43,Female,Yes,No,No,Yes,Fiber optic,Yes,Yes,Yes,No,Yes,No internet service,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000233,0,0,119.22,6461.5,Female,No,No,Yes,Yes,No,No,Yes,Yes,No,Yes,No,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000234,0,0,28.58,572.17,Male,Yes,No,Yes,No,DSL,No internet service,No internet service,Yes,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,Yes
+DEMO-00000235,0,0,104.81,7044.6,Female,Yes,Yes,No,No,No,Yes,Yes,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000236,0,0,65.44,4652.58,Female,No,No,Yes,No phone service,No,No internet service,No internet service,Yes,No,No,No,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000237,0,0,103.99,3749.24,Male,Yes,No,No,No phone service,Fiber optic,No internet service,Yes,Yes,No,Yes,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000238,0,0,55.45,2129.68,Male,Yes,Yes,No,Yes,DSL,No internet service,No,No,Yes,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,Yes
+DEMO-00000239,0,0,77.68,3988.5,Male,Yes,No,No,No phone service,No,No,No internet service,No internet service,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000240,0,0,115.46,2553.47,Female,No,Yes,Yes,No phone service,Fiber optic,No,No,No,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,No,Bank transfer (automatic),No
+DEMO-00000241,0,0,24.83,1817.74,Male,No,No,Yes,No,DSL,No,No internet service,No internet service,Yes,No internet service,Yes,NEW_CATEGORY__SYNTHETIC,No,Credit card (automatic),No
+DEMO-00000242,0,0,70.31,2687.33,Male,Yes,Yes,Yes,No phone service,No,No,No,No internet service,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,Yes
+DEMO-00000243,0,0,41.96,2285.91,Male,No,No,Yes,Yes,DSL,No,No internet service,Yes,No internet service,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000244,0,0,78.14,2744.06,Female,Yes,No,Yes,Yes,Fiber optic,No internet service,No internet service,No internet service,No,No,Yes,NEW_CATEGORY__SYNTHETIC,Yes,Credit card (automatic),No
+DEMO-00000245,0,0,118.91,139.46,Female,Yes,Yes,Yes,No phone service,DSL,Yes,Yes,No internet service,Yes,Yes,Yes,NEW_CATEGORY__SYNTHETIC,No,Mailed check,No
+DEMO-00000246,0,0,117.76,8146.73,Female,No,No,No,Yes,DSL,No internet service,No internet service,No internet service,No internet service,No,No,NEW_CATEGORY__SYNTHETIC,No,Electronic check,No
+DEMO-00000247,0,0,71.82,2971.0,Male,Yes,Yes,Yes,Yes,No,No internet service,Yes,No,No,No internet service,No internet service,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No
+DEMO-00000248,0,0,40.91,2389.34,Male,No,Yes,No,No,No,No internet service,Yes,Yes,No,No,No,NEW_CATEGORY__SYNTHETIC,Yes,Electronic check,No
+DEMO-00000249,0,0,85.98,2497.82,Male,No,Yes,No,No phone service,DSL,No,No,No,No,No internet service,No,NEW_CATEGORY__SYNTHETIC,Yes,Mailed check,No

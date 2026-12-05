@@ -1,0 +1,19 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.env
+.DS_Store
+*.log
+coverage.xml
+htmlcov/
+data/raw/*.csv
+!data/raw/.gitkeep
+artifacts/*.joblib
+artifacts/*_local*
+
+# Final personal submission documents must not be published accidentally.
+reports/MLME_Assignment_*.pdf

@@ -1,0 +1,20 @@
+{
+  "train": {
+    "rows": 4929,
+    "positive": 1308,
+    "prevalence": 0.26536822884966527,
+    "id_sha256": "973369cf4c527668ec6aceed4925b6621e16bec923e6942dec5672c20601bc5f"
+  },
+  "val": {
+    "rows": 1057,
+    "positive": 281,
+    "prevalence": 0.26584673604541154,
+    "id_sha256": "aba5515a0060e9723f7cf7a7f3e25175befb99312d4c636f3b83a1e11e5ee8b6"
+  },
+  "test": {
+    "rows": 1057,
+    "positive": 280,
+    "prevalence": 0.26490066225165565,
+    "id_sha256": "2da9f8743702bed3af05d827dd089a81b6ac4b9b9288480203bc08d6a296c23b"
+  }
+}

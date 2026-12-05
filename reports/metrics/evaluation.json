@@ -1,0 +1,1222 @@
+{
+  "source": "IBM Telco Customer Churn",
+  "selection_objective": "minimum validation cost (FP=1, FN=5); AP tie-break",
+  "validation_metrics_at_0_5": {
+    "dummy_prior": {
+      "average_precision": 0.26584673604541154,
+      "roc_auc": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_macro": 0.42334969994544464,
+      "confusion_matrix": [
+        [
+          776,
+          0
+        ],
+        [
+          281,
+          0
+        ]
+      ],
+      "support": {
+        "negative": 776,
+        "positive": 281
+      },
+      "positive_prevalence": 0.26584673604541154,
+      "threshold": 0.5,
+      "validation_best_threshold": {
+        "threshold": 0.26,
+        "total_cost_units": 776.0
+      }
+    },
+    "logistic_regression": {
+      "average_precision": 0.6241136833617953,
+      "roc_auc": 0.8291860806398356,
+      "precision": 0.5106382978723404,
+      "recall": 0.7686832740213523,
+      "f1": 0.6136363636363636,
+      "f1_macro": 0.710364281108962,
+      "confusion_matrix": [
+        [
+          569,
+          207
+        ],
+        [
+          65,
+          216
+        ]
+      ],
+      "support": {
+        "negative": 776,
+        "positive": 281
+      },
+      "positive_prevalence": 0.26584673604541154,
+      "threshold": 0.5,
+      "validation_best_threshold": {
+        "threshold": 0.33,
+        "total_cost_units": 472.0
+      }
+    },
+    "random_forest": {
+      "average_precision": 0.6286013618485545,
+      "roc_auc": 0.8335381736801555,
+      "precision": 0.5606936416184971,
+      "recall": 0.6903914590747331,
+      "f1": 0.6188197767145136,
+      "f1_macro": 0.7290467410808614,
+      "confusion_matrix": [
+        [
+          624,
+          152
+        ],
+        [
+          87,
+          194
+        ]
+      ],
+      "support": {
+        "negative": 776,
+        "positive": 281
+      },
+      "positive_prevalence": 0.26584673604541154,
+      "threshold": 0.5,
+      "validation_best_threshold": {
+        "threshold": 0.28,
+        "total_cost_units": 472.0
+      }
+    }
+  },
+  "validation_threshold_cost_curves": {
+    "dummy_prior": [
+      {
+        "threshold": 0.05,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.06,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.07,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.08,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.09,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.1,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.11,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.12,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.13,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.14,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.15,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.16,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.17,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.18,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.19,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.2,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.21,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.22,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.23,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.24,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.25,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.26,
+        "total_cost_units": 776.0
+      },
+      {
+        "threshold": 0.27,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.28,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.29,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.3,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.31,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.32,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.33,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.34,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.35,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.36,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.37,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.38,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.39,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.4,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.41,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.42,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.43,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.44,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.45,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.46,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.47,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.48,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.49,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.5,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.51,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.52,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.53,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.54,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.55,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.56,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.57,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.58,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.59,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.6,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.61,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.62,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.63,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.64,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.65,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.66,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.67,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.68,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.69,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.7,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.71,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.72,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.73,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.74,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.75,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.76,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.77,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.78,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.79,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.8,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.81,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.82,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.83,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.84,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.85,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.86,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.87,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.88,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.89,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.9,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.91,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.92,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.93,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.94,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.95,
+        "total_cost_units": 1405.0
+      }
+    ],
+    "logistic_regression": [
+      {
+        "threshold": 0.05,
+        "total_cost_units": 646.0
+      },
+      {
+        "threshold": 0.06,
+        "total_cost_units": 624.0
+      },
+      {
+        "threshold": 0.07,
+        "total_cost_units": 607.0
+      },
+      {
+        "threshold": 0.08,
+        "total_cost_units": 600.0
+      },
+      {
+        "threshold": 0.09,
+        "total_cost_units": 584.0
+      },
+      {
+        "threshold": 0.1,
+        "total_cost_units": 575.0
+      },
+      {
+        "threshold": 0.11,
+        "total_cost_units": 572.0
+      },
+      {
+        "threshold": 0.12,
+        "total_cost_units": 569.0
+      },
+      {
+        "threshold": 0.13,
+        "total_cost_units": 562.0
+      },
+      {
+        "threshold": 0.14,
+        "total_cost_units": 560.0
+      },
+      {
+        "threshold": 0.15,
+        "total_cost_units": 540.0
+      },
+      {
+        "threshold": 0.16,
+        "total_cost_units": 530.0
+      },
+      {
+        "threshold": 0.17,
+        "total_cost_units": 528.0
+      },
+      {
+        "threshold": 0.18,
+        "total_cost_units": 518.0
+      },
+      {
+        "threshold": 0.19,
+        "total_cost_units": 522.0
+      },
+      {
+        "threshold": 0.2,
+        "total_cost_units": 516.0
+      },
+      {
+        "threshold": 0.21,
+        "total_cost_units": 511.0
+      },
+      {
+        "threshold": 0.22,
+        "total_cost_units": 512.0
+      },
+      {
+        "threshold": 0.23,
+        "total_cost_units": 514.0
+      },
+      {
+        "threshold": 0.24,
+        "total_cost_units": 510.0
+      },
+      {
+        "threshold": 0.25,
+        "total_cost_units": 514.0
+      },
+      {
+        "threshold": 0.26,
+        "total_cost_units": 513.0
+      },
+      {
+        "threshold": 0.27,
+        "total_cost_units": 515.0
+      },
+      {
+        "threshold": 0.28,
+        "total_cost_units": 504.0
+      },
+      {
+        "threshold": 0.29,
+        "total_cost_units": 498.0
+      },
+      {
+        "threshold": 0.3,
+        "total_cost_units": 490.0
+      },
+      {
+        "threshold": 0.31,
+        "total_cost_units": 481.0
+      },
+      {
+        "threshold": 0.32,
+        "total_cost_units": 479.0
+      },
+      {
+        "threshold": 0.33,
+        "total_cost_units": 472.0
+      },
+      {
+        "threshold": 0.34,
+        "total_cost_units": 484.0
+      },
+      {
+        "threshold": 0.35,
+        "total_cost_units": 479.0
+      },
+      {
+        "threshold": 0.36,
+        "total_cost_units": 484.0
+      },
+      {
+        "threshold": 0.37,
+        "total_cost_units": 480.0
+      },
+      {
+        "threshold": 0.38,
+        "total_cost_units": 499.0
+      },
+      {
+        "threshold": 0.39,
+        "total_cost_units": 512.0
+      },
+      {
+        "threshold": 0.4,
+        "total_cost_units": 513.0
+      },
+      {
+        "threshold": 0.41,
+        "total_cost_units": 514.0
+      },
+      {
+        "threshold": 0.42,
+        "total_cost_units": 506.0
+      },
+      {
+        "threshold": 0.43,
+        "total_cost_units": 503.0
+      },
+      {
+        "threshold": 0.44,
+        "total_cost_units": 501.0
+      },
+      {
+        "threshold": 0.45,
+        "total_cost_units": 502.0
+      },
+      {
+        "threshold": 0.46,
+        "total_cost_units": 500.0
+      },
+      {
+        "threshold": 0.47,
+        "total_cost_units": 516.0
+      },
+      {
+        "threshold": 0.48,
+        "total_cost_units": 513.0
+      },
+      {
+        "threshold": 0.49,
+        "total_cost_units": 519.0
+      },
+      {
+        "threshold": 0.5,
+        "total_cost_units": 532.0
+      },
+      {
+        "threshold": 0.51,
+        "total_cost_units": 541.0
+      },
+      {
+        "threshold": 0.52,
+        "total_cost_units": 547.0
+      },
+      {
+        "threshold": 0.53,
+        "total_cost_units": 540.0
+      },
+      {
+        "threshold": 0.54,
+        "total_cost_units": 534.0
+      },
+      {
+        "threshold": 0.55,
+        "total_cost_units": 530.0
+      },
+      {
+        "threshold": 0.56,
+        "total_cost_units": 528.0
+      },
+      {
+        "threshold": 0.57,
+        "total_cost_units": 527.0
+      },
+      {
+        "threshold": 0.58,
+        "total_cost_units": 530.0
+      },
+      {
+        "threshold": 0.59,
+        "total_cost_units": 547.0
+      },
+      {
+        "threshold": 0.6,
+        "total_cost_units": 568.0
+      },
+      {
+        "threshold": 0.61,
+        "total_cost_units": 568.0
+      },
+      {
+        "threshold": 0.62,
+        "total_cost_units": 586.0
+      },
+      {
+        "threshold": 0.63,
+        "total_cost_units": 607.0
+      },
+      {
+        "threshold": 0.64,
+        "total_cost_units": 613.0
+      },
+      {
+        "threshold": 0.65,
+        "total_cost_units": 636.0
+      },
+      {
+        "threshold": 0.66,
+        "total_cost_units": 661.0
+      },
+      {
+        "threshold": 0.67,
+        "total_cost_units": 669.0
+      },
+      {
+        "threshold": 0.68,
+        "total_cost_units": 684.0
+      },
+      {
+        "threshold": 0.69,
+        "total_cost_units": 696.0
+      },
+      {
+        "threshold": 0.7,
+        "total_cost_units": 720.0
+      },
+      {
+        "threshold": 0.71,
+        "total_cost_units": 734.0
+      },
+      {
+        "threshold": 0.72,
+        "total_cost_units": 739.0
+      },
+      {
+        "threshold": 0.73,
+        "total_cost_units": 760.0
+      },
+      {
+        "threshold": 0.74,
+        "total_cost_units": 772.0
+      },
+      {
+        "threshold": 0.75,
+        "total_cost_units": 775.0
+      },
+      {
+        "threshold": 0.76,
+        "total_cost_units": 807.0
+      },
+      {
+        "threshold": 0.77,
+        "total_cost_units": 829.0
+      },
+      {
+        "threshold": 0.78,
+        "total_cost_units": 858.0
+      },
+      {
+        "threshold": 0.79,
+        "total_cost_units": 909.0
+      },
+      {
+        "threshold": 0.8,
+        "total_cost_units": 926.0
+      },
+      {
+        "threshold": 0.81,
+        "total_cost_units": 947.0
+      },
+      {
+        "threshold": 0.82,
+        "total_cost_units": 968.0
+      },
+      {
+        "threshold": 0.83,
+        "total_cost_units": 1002.0
+      },
+      {
+        "threshold": 0.84,
+        "total_cost_units": 1073.0
+      },
+      {
+        "threshold": 0.85,
+        "total_cost_units": 1092.0
+      },
+      {
+        "threshold": 0.86,
+        "total_cost_units": 1142.0
+      },
+      {
+        "threshold": 0.87,
+        "total_cost_units": 1199.0
+      },
+      {
+        "threshold": 0.88,
+        "total_cost_units": 1253.0
+      },
+      {
+        "threshold": 0.89,
+        "total_cost_units": 1313.0
+      },
+      {
+        "threshold": 0.9,
+        "total_cost_units": 1330.0
+      },
+      {
+        "threshold": 0.91,
+        "total_cost_units": 1366.0
+      },
+      {
+        "threshold": 0.92,
+        "total_cost_units": 1400.0
+      },
+      {
+        "threshold": 0.93,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.94,
+        "total_cost_units": 1405.0
+      },
+      {
+        "threshold": 0.95,
+        "total_cost_units": 1405.0
+      }
+    ],
+    "random_forest": [
+      {
+        "threshold": 0.05,
+        "total_cost_units": 620.0
+      },
+      {
+        "threshold": 0.06,
+        "total_cost_units": 610.0
+      },
+      {
+        "threshold": 0.07,
+        "total_cost_units": 598.0
+      },
+      {
+        "threshold": 0.08,
+        "total_cost_units": 597.0
+      },
+      {
+        "threshold": 0.09,
+        "total_cost_units": 580.0
+      },
+      {
+        "threshold": 0.1,
+        "total_cost_units": 569.0
+      },
+      {
+        "threshold": 0.11,
+        "total_cost_units": 562.0
+      },
+      {
+        "threshold": 0.12,
+        "total_cost_units": 559.0
+      },
+      {
+        "threshold": 0.13,
+        "total_cost_units": 555.0
+      },
+      {
+        "threshold": 0.14,
+        "total_cost_units": 546.0
+      },
+      {
+        "threshold": 0.15,
+        "total_cost_units": 537.0
+      },
+      {
+        "threshold": 0.16,
+        "total_cost_units": 533.0
+      },
+      {
+        "threshold": 0.17,
+        "total_cost_units": 528.0
+      },
+      {
+        "threshold": 0.18,
+        "total_cost_units": 518.0
+      },
+      {
+        "threshold": 0.19,
+        "total_cost_units": 514.0
+      },
+      {
+        "threshold": 0.2,
+        "total_cost_units": 511.0
+      },
+      {
+        "threshold": 0.21,
+        "total_cost_units": 510.0
+      },
+      {
+        "threshold": 0.22,
+        "total_cost_units": 507.0
+      },
+      {
+        "threshold": 0.23,
+        "total_cost_units": 510.0
+      },
+      {
+        "threshold": 0.24,
+        "total_cost_units": 491.0
+      },
+      {
+        "threshold": 0.25,
+        "total_cost_units": 484.0
+      },
+      {
+        "threshold": 0.26,
+        "total_cost_units": 488.0
+      },
+      {
+        "threshold": 0.27,
+        "total_cost_units": 474.0
+      },
+      {
+        "threshold": 0.28,
+        "total_cost_units": 472.0
+      },
+      {
+        "threshold": 0.29,
+        "total_cost_units": 481.0
+      },
+      {
+        "threshold": 0.3,
+        "total_cost_units": 478.0
+      },
+      {
+        "threshold": 0.31,
+        "total_cost_units": 476.0
+      },
+      {
+        "threshold": 0.32,
+        "total_cost_units": 473.0
+      },
+      {
+        "threshold": 0.33,
+        "total_cost_units": 473.0
+      },
+      {
+        "threshold": 0.34,
+        "total_cost_units": 478.0
+      },
+      {
+        "threshold": 0.35,
+        "total_cost_units": 475.0
+      },
+      {
+        "threshold": 0.36,
+        "total_cost_units": 477.0
+      },
+      {
+        "threshold": 0.37,
+        "total_cost_units": 479.0
+      },
+      {
+        "threshold": 0.38,
+        "total_cost_units": 486.0
+      },
+      {
+        "threshold": 0.39,
+        "total_cost_units": 492.0
+      },
+      {
+        "threshold": 0.4,
+        "total_cost_units": 504.0
+      },
+      {
+        "threshold": 0.41,
+        "total_cost_units": 522.0
+      },
+      {
+        "threshold": 0.42,
+        "total_cost_units": 522.0
+      },
+      {
+        "threshold": 0.43,
+        "total_cost_units": 533.0
+      },
+      {
+        "threshold": 0.44,
+        "total_cost_units": 542.0
+      },
+      {
+        "threshold": 0.45,
+        "total_cost_units": 547.0
+      },
+      {
+        "threshold": 0.46,
+        "total_cost_units": 568.0
+      },
+      {
+        "threshold": 0.47,
+        "total_cost_units": 567.0
+      },
+      {
+        "threshold": 0.48,
+        "total_cost_units": 572.0
+      },
+      {
+        "threshold": 0.49,
+        "total_cost_units": 569.0
+      },
+      {
+        "threshold": 0.5,
+        "total_cost_units": 587.0
+      },
+      {
+        "threshold": 0.51,
+        "total_cost_units": 601.0
+      },
+      {
+        "threshold": 0.52,
+        "total_cost_units": 600.0
+      },
+      {
+        "threshold": 0.53,
+        "total_cost_units": 611.0
+      },
+      {
+        "threshold": 0.54,
+        "total_cost_units": 608.0
+      },
+      {
+        "threshold": 0.55,
+        "total_cost_units": 618.0
+      },
+      {
+        "threshold": 0.56,
+        "total_cost_units": 619.0
+      },
+      {
+        "threshold": 0.57,
+        "total_cost_units": 637.0
+      },
+      {
+        "threshold": 0.58,
+        "total_cost_units": 655.0
+      },
+      {
+        "threshold": 0.59,
+        "total_cost_units": 649.0
+      },
+      {
+        "threshold": 0.6,
+        "total_cost_units": 655.0
+      },
+      {
+        "threshold": 0.61,
+        "total_cost_units": 661.0
+      },
+      {
+        "threshold": 0.62,
+        "total_cost_units": 662.0
+      },
+      {
+        "threshold": 0.63,
+        "total_cost_units": 675.0
+      },
+      {
+        "threshold": 0.64,
+        "total_cost_units": 682.0
+      },
+      {
+        "threshold": 0.65,
+        "total_cost_units": 735.0
+      },
+      {
+        "threshold": 0.66,
+        "total_cost_units": 739.0
+      },
+      {
+        "threshold": 0.67,
+        "total_cost_units": 754.0
+      },
+      {
+        "threshold": 0.68,
+        "total_cost_units": 781.0
+      },
+      {
+        "threshold": 0.69,
+        "total_cost_units": 793.0
+      },
+      {
+        "threshold": 0.7,
+        "total_cost_units": 800.0
+      },
+      {
+        "threshold": 0.71,
+        "total_cost_units": 828.0
+      },
+      {
+        "threshold": 0.72,
+        "total_cost_units": 860.0
+      },
+      {
+        "threshold": 0.73,
+        "total_cost_units": 892.0
+      },
+      {
+        "threshold": 0.74,
+        "total_cost_units": 915.0
+      },
+      {
+        "threshold": 0.75,
+        "total_cost_units": 943.0
+      },
+      {
+        "threshold": 0.76,
+        "total_cost_units": 957.0
+      },
+      {
+        "threshold": 0.77,
+        "total_cost_units": 971.0
+      },
+      {
+        "threshold": 0.78,
+        "total_cost_units": 992.0
+      },
+      {
+        "threshold": 0.79,
+        "total_cost_units": 1015.0
+      },
+      {
+        "threshold": 0.8,
+        "total_cost_units": 1042.0
+      },
+      {
+        "threshold": 0.81,
+        "total_cost_units": 1061.0
+      },
+      {
+        "threshold": 0.82,
+        "total_cost_units": 1084.0
+      },
+      {
+        "threshold": 0.83,
+        "total_cost_units": 1081.0
+      },
+      {
+        "threshold": 0.84,
+        "total_cost_units": 1109.0
+      },
+      {
+        "threshold": 0.85,
+        "total_cost_units": 1132.0
+      },
+      {
+        "threshold": 0.86,
+        "total_cost_units": 1156.0
+      },
+      {
+        "threshold": 0.87,
+        "total_cost_units": 1200.0
+      },
+      {
+        "threshold": 0.88,
+        "total_cost_units": 1248.0
+      },
+      {
+        "threshold": 0.89,
+        "total_cost_units": 1277.0
+      },
+      {
+        "threshold": 0.9,
+        "total_cost_units": 1313.0
+      },
+      {
+        "threshold": 0.91,
+        "total_cost_units": 1314.0
+      },
+      {
+        "threshold": 0.92,
+        "total_cost_units": 1347.0
+      },
+      {
+        "threshold": 0.93,
+        "total_cost_units": 1372.0
+      },
+      {
+        "threshold": 0.94,
+        "total_cost_units": 1377.0
+      },
+      {
+        "threshold": 0.95,
+        "total_cost_units": 1407.0
+      }
+    ]
+  },
+  "selection": {
+    "model": "random_forest",
+    "threshold": 0.28
+  },
+  "heldout_test_metrics": {
+    "average_precision": 0.6575480809638444,
+    "roc_auc": 0.8491381687810259,
+    "precision": 0.443859649122807,
+    "recall": 0.9035714285714286,
+    "f1": 0.5952941176470589,
+    "f1_macro": 0.6615711094564408,
+    "confusion_matrix": [
+      [
+        460,
+        317
+      ],
+      [
+        27,
+        253
+      ]
+    ],
+    "support": {
+      "negative": 777,
+      "positive": 280
+    },
+    "positive_prevalence": 0.26490066225165565,
+    "threshold": 0.28,
+    "cost_units": 452.0,
+    "always_churn_cost_units": 777.0,
+    "never_churn_cost_units": 1400.0,
+    "delta_vs_best_constant_cost_units": -325.0
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "source": "IBM Telco Customer Churn",
+  "selected_model": "random_forest",
+  "selected_threshold": 0.28,
+  "grouped_test_errors": {
+    "Contract": {
+      "Month-to-month": {
+        "n": 583,
+        "positive_support": 247,
+        "false_positive": 265,
+        "false_negative": 10,
+        "false_positive_rate": 0.7886904761904762,
+        "false_negative_rate": 0.04048582995951417
+      },
+      "One year": {
+        "n": 224,
+        "positive_support": 28,
+        "false_positive": 45,
+        "false_negative": 12,
+        "false_positive_rate": 0.22959183673469388,
+        "false_negative_rate": 0.42857142857142855
+      },
+      "Two year": {
+        "n": 250,
+        "positive_support": 5,
+        "false_positive": 7,
+        "false_negative": 5,
+        "false_positive_rate": 0.02857142857142857,
+        "false_negative_rate": 1.0
+      }
+    },
+    "tenure_band": {
+      "0-12": {
+        "n": 327,
+        "positive_support": 158,
+        "false_positive": 127,
+        "false_negative": 6,
+        "false_positive_rate": 0.7514792899408284,
+        "false_negative_rate": 0.0379746835443038
+      },
+      "13-36": {
+        "n": 281,
+        "positive_support": 78,
+        "false_positive": 101,
+        "false_negative": 6,
+        "false_positive_rate": 0.4975369458128079,
+        "false_negative_rate": 0.07692307692307693
+      },
+      "37+": {
+        "n": 449,
+        "positive_support": 44,
+        "false_positive": 89,
+        "false_negative": 15,
+        "false_positive_rate": 0.21975308641975308,
+        "false_negative_rate": 0.3409090909090909
+      }
+    }
+  },
+  "caveat": "Descriptive post-hoc group analysis on a small holdout; not model selection or fairness certification"
+}

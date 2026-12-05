@@ -1,0 +1,137 @@
+{
+  "count": 250,
+  "minimum_recommended_n": 100,
+  "low_sample_warning": false,
+  "numeric": {
+    "SeniorCitizen": {
+      "psi": 0.0,
+      "ks_statistic": 0.006652870764861027,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "tenure": {
+      "psi": 12.611366100066714,
+      "ks_statistic": 0.9981740718198417,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "MonthlyCharges": {
+      "psi": 1.350539232417319,
+      "ks_statistic": 0.18832866707242849,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "TotalCharges": {
+      "psi": 0.4321247256364401,
+      "ks_statistic": 0.20508130081300813,
+      "missing_rate": 0.016,
+      "delta_missing_rate": 0.014174071819841753
+    }
+  },
+  "categorical": {
+    "gender": {
+      "total_variation_distance": 0.04662365591397852,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "Partner": {
+      "total_variation_distance": 0.035780888618381024,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "Dependents": {
+      "total_variation_distance": 0.21756218299857985,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "PhoneService": {
+      "total_variation_distance": 0.4285883546358288,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "MultipleLines": {
+      "total_variation_distance": 0.2365883546358288,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "InternetService": {
+      "total_variation_distance": 0.16610590383444918,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "OnlineSecurity": {
+      "total_variation_distance": 0.1922467031852303,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "OnlineBackup": {
+      "total_variation_distance": 0.1061059038344492,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "DeviceProtection": {
+      "total_variation_distance": 0.07410590383444915,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "TechSupport": {
+      "total_variation_distance": 0.14114587137350376,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "StreamingTV": {
+      "total_variation_distance": 0.10210590383444917,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "StreamingMovies": {
+      "total_variation_distance": 0.08210590383444916,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "Contract": {
+      "total_variation_distance": 1.0,
+      "unseen_category_rate": 1.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "PaperlessBilling": {
+      "total_variation_distance": 0.07383242036924323,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    },
+    "PaymentMethod": {
+      "total_variation_distance": 0.10878230878474336,
+      "unseen_category_rate": 0.0,
+      "missing_rate": 0.0,
+      "delta_missing_rate": 0.0
+    }
+  },
+  "alerts": [
+    "tenure:PSI>=0.20",
+    "tenure:KS>=0.20",
+    "MonthlyCharges:PSI>=0.20",
+    "TotalCharges:PSI>=0.20",
+    "TotalCharges:KS>=0.20",
+    "Dependents:TVD>=0.20",
+    "PhoneService:TVD>=0.20",
+    "MultipleLines:TVD>=0.20",
+    "Contract:TVD>=0.20",
+    "Contract:unseen>=5%"
+  ],
+  "analysis": "unlabelled input-distribution drift; NOT concept drift",
+  "source_kind": "SYNTHETIC_ALTERATION_NOT_LIVE_PRODUCTION"
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "sequential_single_client_HTTP_no_concurrency",
+  "warmup_requests": 12,
+  "total_requests": 120,
+  "successful_requests": 120,
+  "failed_requests": 0,
+  "latency_p50_ms": 9.639969,
+  "latency_p95_ms": 11.45904125,
+  "latency_p99_ms": 12.863273910000002,
+  "latency_mean_ms": 9.807889625000001,
+  "benchmark_duration_seconds": 1.177126081,
+  "requests_per_second": 101.9432004242543,
+  "url": "http://127.0.0.1:8765/predict",
+  "clock": "time.perf_counter_ns",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "not reported",
+  "python": "3.13.5",
+  "packages": {
+    "fastapi": "0.128.2",
+    "httpx": "0.28.1",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "configuration": {
+    "requests": 120,
+    "warmup": 12,
+    "timeout_sec": 10.0
+  },
+  "model_versions_seen": [
+    "churn-v1-16320c9c1e-6540a2b1"
+  ],
+  "failed_detail": []
+}

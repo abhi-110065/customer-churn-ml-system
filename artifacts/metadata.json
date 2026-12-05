@@ -1,0 +1,29 @@
+{
+  "model_version": "churn-v1-16320c9c1e-6540a2b1",
+  "selected_model": "random_forest",
+  "decision_threshold": 0.28,
+  "model_sha256": "6540a2b15bce7a6df91d99fc876736704096dd8d1258d414695fb12b6c3e296d",
+  "data_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "data_source": "IBM Telco Customer Churn",
+  "dataset_url": "https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv",
+  "trained_at_utc": "2026-12-05T07:33:00.081061+00:00",
+  "random_seed": 42,
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "libraries": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  },
+  "cost_assumptions": {
+    "false_positive_units": 1,
+    "false_negative_units": 5,
+    "note": "illustrative, not company financial data"
+  },
+  "training_rows": 4929,
+  "validation_rows": 1057,
+  "test_rows": 1057,
+  "artifact_note": "The exact fitted model tested is serialized without retraining."
+}
